@@ -1,0 +1,63 @@
+.table-container {
+  height: 400px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: solid 1px rgb(231, 231, 231);
+}
+.header {
+  font-size: 16px;
+  height: 60px;
+  display: block;
+  width: 100%;
+  border-bottom: solid 1px rgb(231, 231, 231);
+  display: flex;
+  align-items: center;
+} 
+.budy {
+  height: 340px;
+  overflow-y: scroll;
+  display: block;
+  width: 100%;
+}
+.nod {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  padding: 10px;
+  align-items: center;
+}
+.sub {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  text-align: center;
+  padding: 10px;
+  align-items: center;
+}
+.bud {
+  transition: all 0.15s;
+}
+.bud:nth-child(odd) {
+  background-color: rgb(245, 245, 245);
+
+}
+.bud:hover {
+  background-color: rgb(228, 228, 228);
+  
+}
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px rgb(255, 255, 255);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(86, 138, 180);
+  border-radius: 10px;
+}

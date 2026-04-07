@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <title>Profile | Child and Baby</title>
+
+    <link rel="stylesheet" href="/chiby/static/styles/general.css">
+    <link rel="stylesheet" href="/chiby/static/styles/buyer/user-profile.css">
+    <link rel="stylesheet" href="/chiby/static/styles/buyer/my-addresses.css">
+    <link rel="stylesheet" href="/chiby/static/styles/buyer/my-purchases.css">
+    <link rel="stylesheet" href="/chiby/static/styles/buyer/account-security.css">
+    <link rel="stylesheet" href="/chiby/static/styles/buyer/rating.css">
+    <link rel="stylesheet" href="/chiby/static/styles/navigation.css">
+
+
+  </head>
+
+  <body >
+    <div class="navigation-bar">
+      <div class="top-nav">
+        <div class="logo-container">
+          <img src="/chiby/static/images/C (2).png" class="logo">
+        </div>
+        <div class="search-bar">
+          <form action="search" class="search-bar" method="post">
+            <input type="text" class="search-input" placeholder="Search here" name="keyword">
+            <button class="search-btn" type="submit">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#EAC452"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+            </button>
+          </form>
+        </div>
+        <div class="nav-btns">
+          <a href="" class="nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+            <div class="count">0</div>
+          </a>
+          <a href="" class="nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M10 9H17M10 13H17M7 9H7.01M7 13H7.01M21 20L17.6757 18.3378C17.4237 18.2118 17.2977 18.1488 17.1656 18.1044C17.0484 18.065 16.9277 18.0365 16.8052 18.0193C16.6672 18 16.5263 18 16.2446 18H6.2C5.07989 18 4.51984 18 4.09202 17.782C3.71569 17.5903 3.40973 17.2843 3.21799 16.908C3 16.4802 3 15.9201 3 14.8V7.2C3 6.07989 3 5.51984 3.21799 5.09202C3.40973 4.71569 3.71569 4.40973 4.09202 4.21799C4.51984 4 5.0799 4 6.2 4H17.8C18.9201 4 19.4802 4 19.908 4.21799C20.2843 4.40973 20.5903 4.71569 20.782 5.09202C21 5.51984 21 6.0799 21 7.2V20Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+            <div class="count">10</div>
+          </a>
+          <a href="" class="nav-btn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>support</title> <rect width="24" height="24" fill="none"></rect> <path d="M12,2a8,8,0,0,0-8,8v1.9A2.92,2.92,0,0,0,3,14a2.88,2.88,0,0,0,1.94,2.61C6.24,19.72,8.85,22,12,22h3V20H12c-2.26,0-4.31-1.7-5.34-4.39l-.21-.55L5.86,15A1,1,0,0,1,5,14a1,1,0,0,1,.5-.86l.5-.29V11a1,1,0,0,1,1-1H17a1,1,0,0,1,1,1v5H13.91a1.5,1.5,0,1,0-1.52,2H20a2,2,0,0,0,2-2V14a2,2,0,0,0-2-2V10A8,8,0,0,0,12,2Z"></path> </g></svg>
+          </a>
+          <a href="{{url_for('buyer_bp.profile_page')}}">
+            <img src="/chiby/static/images/pfp.jpg" class="pfp-icon" id="show-pfp-option">
+          </a>
+        </div>
+      </div>
+      
+      <div class="bottom-nav">
+        <a href="{{url_for('buyer_bp.show_products', product='Baby Clothes')}}">Baby Clothes</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Accessories')}}">Accessories</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Toys & Games')}}">Toys & Games</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Educational Materials')}}">Educational Materials</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Strollers & Gears')}}">Strollers & Gears</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Nursery Furniture')}}">Nursery Furniture</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Safety Health')}}">Safety & Health</a>
+      </div>
+    </div>
+    <div class="options-container">
+      <a href="{{url_for('buyer_bp.profile_page')}}">Profile</a>
+      <a href="">Notifications</a>
+      <button class="open-logout">Logout</button>
+    </div>
+    
+    <div class="logout-confirmation">
+      <div class="logout-container">
+        <div class="msg">Are you sure you want to logout?</div>
+        <div class="options">
+          <a href=""><button>Yes</button></a>
+          <button class="no-btn">No</button>
+        </div>
+      </div>
+    </div>
+    <div class="profile-optionss">
+      <div class="mains">
+        <button>Profile</button>
+        <button>Logout</button>
+      </div>
+    </div>
+    <div class="bottom-nav-container">
+      <a href="">BABY CLOTHES</a>
+      <a href="">ACCESSORIES</a>
+      <a href="">TOYS & GAMES</a>
+      <a href="">EDUCATIONAL MATERIALS</a>
+      <a href="">STROLLERS & GEARS</a>
+      <a href="">NURSERY FURNITURE</a>
+      <a href="">SAFETY & HEALTH</a>
+    </div>
+
+    <div class="profile-info-container">
+      <div class="profile-nav">
+        <div class="user-info">
+          <img src="{{user_info['profile']}}" class="profile">
+          <div class="username">{{user_info['username']}}</div>
+        </div>
+        <div class="profile-btns">
+          <button class="profile-btn active-nig">Profile</button>
+          <button class="purchases-btn">My Purchases</button>
+          <button class="addresses-btn">My Addresses</button>
+          <button class="security-btn">Account & Security</button>
+        </div>
+      </div>
+      <div class="info-container">
+        <div class="content-title">My profile</div>
+        <div class="content-container">
+          <div class="info-t">
+            <span>Username</span>
+            <span>Name</span>
+            <span>Email</span>
+            <span>Phone Number</span>
+            <span>Gender</span>
+            <span>Date of birth</span>
+          </div>
+          <div class="info">
+            <div class="uname">{{user_info['username']}}</div>
+            <div class="fname">{{user_info['fullname']}}</div>
+            <div class="phone">{{user_info['phone_num']}}</div>
+            <div class="email">{{user_info['email']}}</div>
+            <div class="gender">{{user_info['gender']}}</div>
+            <div class="dob">{{user_info['birthdate']}}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="my-purchases-container">
+        <div class="purchases-nav">
+          <button class="btn active all">All</button>
+          <button class="btn to-pay">To Pay</button>
+          <button class="btn ship">To Ship</button>
+          <button class="btn receivet">To Receive</button>
+          <button class="btn comp">Completed</button>
+          <button class="btn canas">Cancelled</button>
+        </div>
+        <div class="all-container">
+          {% for item in orders %}
+          {% if item.order_status == 'Pending'%}
+          <div class="product-container">
+            <div class="up">
+              <div class="shop-info">{{item.shopname}}</div>
+              <div class="status">{{item.order_status}}</div>
+            </div>
+            <div class="product-info">
+              <div class="left">
+                <div class="img-container">
+                  <img src="{{item.product_img}}" class="product-img">
+                </div>
+                <div class="product-inf">
+                  <div class="product-name">{{item.product_name}}</div>
+                  <div class="size">{{item.order_variant}}</div>
+                  <div class="product-quantity">x {{item.order_quantity}}</div>
+                </div>
+              </div>
+              <div class="right">&#8369; {{item.product_price}}</div>
+            </div>
+            <div class="option">
+              <div class="left-info">Waiting for the seller to prepare your order.</div>
+              <div class="right-info">
+                <div class="price">
+                  <div class="order">Order Total:</div>
+                  <div class="prod-price">&#8369; {{item.to_pay}}</div>
+                </div>
+                <div class="buttons">
+                  <form action="" method="post">
+                    <input type="hidden" value="" name="order_id">
+                    <button type="submit" class="cancel-order">Cancel</button>
+                  </form>
+                  <button class="contact">Contact</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% elif item.order_status ==  'To Ship'%}
+          <div class="product-container">
+            <div class="up">
+              <div class="shop-info">{{item.shopname}}</div>
+              <div class="status">{{item.order_status}}</div>
+            </div>
+            <div class="product-info">
+              <div class="left">
+                <div class="img-container">
+                  <img src="{{item.product_img}}" class="product-img">
+                </div>
+                <div class="product-inf">
+                  <div class="product-name">{{item.product_name}}</div>
+                  <div class="size">{{item.order_variant}}</div>
+                  <div class="product-quantity">x {{item.order_quantity}}</div>
+                </div>
+              </div>
+              <div class="right">&#8369; {{item.product_price}}</div>
+            </div>
+            <div class="option">
+              <div class="left-info">Confirm receipt after you've checked the received items and made payment</div>
+              <div class="right-info">
+                <div class="price">
+                  <div class="order">Order Total:</div>
+                  <div class="prod-price">&#8369; {{item.to_pay}}</div>
+                </div>
+                <div class="buttons">
+                  <button class="receive">Order Received</button>
+                  <button class="contact">Contact</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% elif item.order_status ==  'To Receive'%}
+          <div class="product-container">
+            <div class="up">
+              <div class="shop-info">{{item.shopname}}</div>
+              <div class="status">{{item.order_status}}</div>
+            </div>
+            <div class="product-info">
+              <div class="left">
+                <div class="img-container">
+                  <img src="{{item.product_img}}" class="product-img">
+                </div>
+                <div class="product-inf">
+                  <div class="product-name">{{item.product_name}}</div>
+                  <div class="size">{{item.order_variant}}</div>
+                  <div class="product-quantity">x {{item.order_quantity}}</div>
+                </div>
+              </div>
+              <div class="right">&#8369; {{item.product_price}}</div>
+            </div>
+            <div class="option">
+              <div class="left-info">Confirm receipt after you've checked the received items and made payment</div>
+              <div class="right-info">
+                <div class="price">
+                  <div class="order">Order Total:</div>
+                  <div class="prod-price">&#8369; {{item.to_pay}}</div>
+                </div>
+                <div class="buttons">
+                  <button class="receive">Order Received</button>
+                  <button class="contact">Contact Seller</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% elif item.order_status == 'Out for Delivery' %}
+          <div class="product-container">
+            <div class="up">
+              <div class="shop-info">{{item.shopname}}</div>
+              <div class="status">{{item.order_status}}</div>
+            </div>
+            <div class="product-info">
+              <div class="left">
+                <div class="img-container">
+                  <img src="{{item.product_img}}" class="product-img">
+                </div>
+                <div class="product-inf">
+                  <div class="product-name">{{item.product_name}}</div>
+                  <div class="size">{{item.order_variant}}</div>
+                  <div class="product-quantity">x {{item.order_quantity}}</div>
+                </div>
+              </div>
+              <div class="right">&#8369; {{item.product_price}}</div>
+            </div>
+            <div class="option">
+              <div class="left-info">Confirm receipt after you've checked the received items and made payment</div>
+              <div class="right-info">
+                <div class="price">
+                  <div class="order">Order Total:</div>
+                  <div class="prod-price">&#8369; {{item.to_pay}}</div>
+                </div>
+                <div class="buttons">
+                  <form action="order_received" method="post">
+                    <input type="hidden" value="{{item.order_id}}" name="order_id">
+                    <button type="submit" class="receive">Order Received</button>
+                  </form>
+                  <button class="contact">Contact Seller</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% elif item.order_status ==  'Rated'%}
+          <div class="product-container">
+            <div class="up">
+              <div class="shop-info">{{item.shopname}}</div>
+              <div class="status">{{item.order_status}}</div>
+            </div>
+            <div class="product-info">
+              <div class="left">
+                <div class="img-container">
+                  <img src="{{item.product_img}}" class="product-img">
+                </div>
+                <div class="product-inf">
+                  <div class="product-name">{{item.product_name}}</div>
+                  <div class="size">{{item.order_variant}}</div>
+                  <div class="product-quantity">x {{item.order_quantity}}</div>
+                </div>
+              </div>
+              <div class="right">&#8369; {{item.product_price}}</div>
+            </div>
+            <div class="option">
+              <div class="left-info">Thank you for ordering with us!</div>
+              <div class="right-info">
+                <div class="price">
+                  <div class="order">Order Total:</div>
+                  <div class="prod-price">&#8369; {{item.to_pay}}</div>
+                </div>
+                <div class="buttons">
+                  <button class="contact">Contact Seller</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+        
+        <div class="to-pay-container">
+          {% for item in orders%}
+          {% if item.order_status == 'Pending' %}
+          <div class="product-container">
+              <div class="up">
+                  <div class="shop-info">{{item.shopname}}</div>
+                  <div class="status">{{item.order_status}}</div>
+              </div>
+              <div class="product-info">
+                  <div class="left">
+                      <div class="img-container">
+                          <img src="{{item.product_img}}" class="product-img">
+                      </div>
+                      <div class="product-inf">
+                          <div class="product-name">{{item.product_name}}</div> 
+                          <div class="size">{{item.order_variant}}</div>
+                          <div class="product-quantity">x {{item.order_quantity}}</div> 
+                      </div>
+                  </div>
+                  <div class="right">&#8369; {{item.product_price}}</div> 
+              </div>
+              <div class="option">
+                  <div class="left-info">Confirm receipt after you've checked the received items and made payment</div>
+                  <div class="right-info">
+                      <div class="price">
+                          <div class="order">Order Total:</div>
+                          <div class="prod-price">&#8369; {{item.to_pay}}</div> 
+                      </div>
+                      <div class="buttons">
+                        <form action="cancel_order", method="post">
+                          <input type="hidden" name="order_id" value="{{item.order_id}}">
+                          <button type="submit" class="cancel-order">Cancel</button>
+                        </form>
+                        
+                        <button class="contact">Contact Seller</button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+      </div>
+        <div class="ship-container">
+          {% for item in orders %}
+          {% if item.order_status == 'To Ship' %}
+          <div class="product-container">
+              <div class="up">
+                  <div class="shop-info">{{item.shopname}}</div>
+                  <div class="status">{{item.order_status}}</div>
+              </div>
+              <div class="product-info">
+                  <div class="left">
+                      <div class="img-container">
+                          <img src="{{item.product_img}}" class="product-img">
+                      </div>
+                      <div class="product-inf">
+                          <div class="product-name">{{item.product_name}}</div> 
+                          <div class="size">{{item.order_variant}}</div>
+                          <div class="product-quantity">x {{item.order_quantity}}</div> 
+                      </div>
+                  </div>
+                  <div class="right">&#8369; {{item.product_price}}</div> 
+              </div>
+              <div class="option">
+                  <div class="left-info">Confirm receipt after you've checked the received items and made payment</div>
+                  <div class="right-info">
+                      <div class="price">
+                          <div class="order">Order Total:</div>
+                          <div class="prod-price">&#8369; {{item.to_pay}}</div> 
+                      </div>
+                      <div class="buttons">
+                          <button class="contact">Contact Seller</button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+      </div>
+
+        <div class="receive-container">
+          {% for item in orders %}
+          {% if item.order_status == 'To Receive' or item.order_status == 'Out for Delivery'%}
+          <div class="product-container">
+            <div class="up">
+              <div class="shop-info">{{item.shopname}}</div>
+              <div class="status">{{item.order_status}}</div>
+            </div>
+            <div class="product-info">
+              <div class="left">
+                <div class="img-container">
+                  <img src="{{item.product_img}}" class="product-img">
+                </div>
+                <div class="product-inf">
+                  <div class="product-name">{{item.product_name}}</div>
+                  <div class="size">{{item.order_variant}}</div>
+                  <div class="product-quantity">x {{item.order_quantity}}</div>
+                </div>
+              </div>
+              <div class="right">&#8369; {{item.product_price}}</div>
+            </div>
+            <div class="option">
+              <div class="left-info">Confirm receipt after you've checked the received items and made payment</div>
+              <div class="right-info">
+                <div class="price">
+                  <div class="order">Order Total:</div>
+                  <div class="prod-price">&#8369; {{item.to_pay}}</div>
+                </div>
+                <div class="buttons">
+                  {% if item.order_status == 'To Receive'%}
+                    <button class="receive" style="background-color: gray;">Order Received</button>
+                  {% elif item.order_status == 'Out for Delivery' %}
+                  <form action="order_received" method="post">
+                    <input type="hidden" name="order_id" value="{{item.order_id}}">
+                    <input type="hidden" name="product_id" value="{{item.product_id}}">
+                    <input type="hidden" name="order_quantity" value="{{item.order_quantity}}">
+                    <button type="submit" class="receive">Order Received</button>
+                  </form>
+                  {% endif %}
+                  <button class="contact">Contact</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+        <div class="completed-container">
+          {% for item in orders %}
+          {% if item.order_status == 'Order Received' %}
+          <div class="product-container">
+              <div class="up">
+                  <div class="shop-info">{{item.shopname}}</div>
+                  <div class="status">{{item.order_status}}</div>
+              </div>
+              <div class="product-info">
+                  <div class="left">
+                      <div class="img-container">
+                          <img src="{{item.product_img}}" class="product-img">
+                      </div>
+                      <div class="product-inf">
+                          <div class="product-name">{{item.product_name}}</div>
+                          <div class="size">{{item.order_variant}}</div>
+                          <div class="product-quantity">x {{item.order_quantity}}</div>
+                      </div>
+                  </div>
+                  <div class="right">&#8369; {{item.product_price}}</div>
+              </div>
+              <div class="option">
+                  <div class="left-info">Thank you for ordering with us</div>
+                  <div class="right-info">
+                      <div class="price">
+                          <div class="order">Order Total:</div>
+                          <div class="prod-price">&#8369; {{item.to_pay}}</div>
+                      </div>
+                      <div class="buttons">
+                        {% if item.rating_status == 'rated' %}
+                        <button style="background-color: gray;" class="receive">Rated</button>
+                        {% else %}
+                        <button class="receive openrate" data-value="{{item.product_id}}" data-rating="0" data-order-id="{{item.order_id}}">Rate</button>
+                        {% endif %}
+                          
+                        <button class="contact">Contact Seller</button>
+                      </div>
+                      <div id="ratingModal" style="display: none;">
+                        <div class="modal-content">
+                          <form method="post" action="rate_product" class="rate-form"> 
+                            <span class="closee" onclick="closeRating()">&times;</span>
+                            <h3 id="modalProductName">Rate this Product</h3>
+                            <div class="stars" id="stars"> 
+                                <input type="hidden" value="" class="rate_product_id" name="prod_id">
+                                <input type="hidden" value="0" name="rated-star" class="rating-input">
+                                <span class="star" data-value="1" onclick="setRating(1)">&#9733;</span>
+                                <span class="star" data-value="2" onclick="setRating(2)">&#9733;</span>
+                                <span class="star" data-value="3" onclick="setRating(3)">&#9733;</span>
+                                <span class="star" data-value="4" onclick="setRating(4)">&#9733;</span>
+                                <span class="star" data-value="5" onclick="setRating(5)">&#9733;</span>
+                            </div>
+                            <textarea type="text" name="comment" class="comment-input" placeholder="Write your comment..."></textarea>
+                            <input type="hidden" name="order_id" value="{{item.order_id}}" class="order_id">
+                            <button class="ratebtn" type="submit">Submit</button>
+                          </form>
+                        </div>
+                    </div>
+                  </div>
+              </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+      </div>
+        <div class="cancelled-container">
+          {% for item in orders %}
+          {% if item.order_status == 'Cancelled' %}
+          <div class="product-container">
+            <div class="up">
+              <div class="shop-info">{{item.shopname}}</div>
+              <div class="status">{{item.order_status}}</div>
+            </div>
+            <div class="product-info">
+              <div class="left">
+                <div class="img-container">
+                  <img src="{{item.product_img}}" class="product-img">
+                </div>
+                <div class="product-inf">
+                  <div class="product-name">{{item.product_name}}</div>
+                  <div class="size">{{item.order_variant}}</div>
+                  <div class="product-quantity">x {{item.order_quantity}}</div>
+                </div>
+              </div>
+              <div class="right">&#8369; {{item.product_price}}</div>
+            </div>
+            <div class="option">
+              <div class="left-info">This item has been cancelled.</div>
+              <div class="right-info">
+                <div class="price">
+                  <div class="order">Order Total:</div>
+                  <div class="prod-price">&#8369; {{item.to_pay}}</div>
+                </div>
+                <div class="buttons">
+                  <button class="contact">Cancelled</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {%endfor%}
+          
+        </div>
+      </div>
+
+      <div class="my-addresses-container">
+        <div class="content-title">
+          My Addresses
+        </div>
+        <div class="cntent">
+          <div class="min">
+            <div class="kanan">
+              <div class="una">
+                <div class="namee">{{user_info['fullname']}}</div>
+                  <hr class="hati">
+                  <div class="cont">{{user_info['phone_num']}}</div>
+              </div>
+              <div class="pangalwa">
+                {{user_info['address']}}
+              </div>
+            </div>
+            <div class="kaliwa">
+              <button>Edit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="account-security-container">
+        <div class="content-title">Account Security</div>
+        <div class="form-container">
+          <form action="" method="post">
+            <div class="input-container">
+              <label for="">Username</label>
+              <input type="text" name="username" value="{{user_info['username']}}">
+            </div>
+            <div class="input-container">
+              <label for="">Fullname</label>
+              <input type="text" name="fullname" value="{{user_info['fullname']}}">
+            </div>
+            <div class="input-container">
+              <label for="">Birthday</label>
+              <input type="date" name="bdate" value="{{user_info['birthdate']}}">
+            </div>
+            <div class="input-container">
+              <label for="">Contact</label>
+              <input type="text" name="contact" value="{{user_info['phone_num']}}">
+            </div>
+            <div class="input-container">
+              <label for="">Email</label>
+              <input type="email" name="email" value="{{user_info['email']}}">
+            </div>
+            <div class="btn-container">
+              <button type="submit">Save</button>
+            </div>
+          </form>
+        </div>
+        <div class="changepass-cont">
+          <button class="show-change-pass-cont">Change Password</button>
+        </div>
+      </div>
+      <div class="change-password-container">
+        
+        <div class="change-password-main">
+          <div class="close-bt">
+            Change Password
+            <button class="clsoe-change-pass">Close</button>
+          </div>
+          <form action="" method="post" class="form-inp">
+            <input type="text" placeholder="Current Password">
+            <input type="text" placeholder="Create New Password">
+            <input type="text" placeholder="Confirm Password">
+
+            <div class="change-pass-btn">
+              <button class="save-inf">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+
+    </div>
+    
+    
+    <script src="/chiby/static/scripts/user-profile.js"></script>
+
+
+  </body>
+
+
+</html>

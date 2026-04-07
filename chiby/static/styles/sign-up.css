@@ -1,0 +1,153 @@
+.sign-up-container {
+  background-color: white;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+  padding: 20px;
+  border-radius: 20px;
+  height: 700px;
+  width: 450px;
+  overflow: hidden;
+  display: none;
+}
+
+
+/* height: 700px; width: 450px; wave1 wave2 */
+/* height: 550px; width: 450px; wave3 wave4 */
+
+.sign-up-container .title {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgb(58, 58, 58);
+}
+
+.sign-up-container hr {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background-color: lightgray;
+  border: none;
+  width: 100%;
+  height: 1px;
+}
+.sign-up-container .sub {
+  font-size: 15px;
+  margin-top: 5px;
+}
+.sign-up-container .inputs-container .separator input,
+select {
+  border: solid 1px lightgray;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 15px;
+}
+.btns-container {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  margin-top: 20px;
+}
+
+.btns-container .nxt-btn {
+  display: flex;
+  font-size: 15px;
+
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: solid 2px #5ce1e6;
+  color: #5ce1e6;
+  background-color: transparent;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.btns-container .nxt-btn svg {
+  width: 20px;
+  height: 20px;
+  path {
+    stroke: #5ce1e6;
+    stroke-width: 2px;
+  }
+  margin-left: 5px;
+}
+.nxt-btn:hover {
+  background-color: #5ce1e6;
+  color: white;
+  svg path {
+    stroke: white;
+  }
+}
+
+.sign-up-container hr {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.second-wave {
+  display: none;
+}
+.third-wave {
+  display: none;
+}
+.final-wave {
+  display: none;
+}
+
+.btns-container:nth-child(2) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btns-container:nth-child(2) .back-btn {
+  display: flex;
+  font-size: 15px;
+
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: solid 2px  #ff66c4;
+  color:  #ff66c4;
+  background-color: transparent;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.btns-container:nth-child(2) .back-btn svg {
+  width: 20px;
+  height: 20px;
+  path {
+    stroke: #ff66c4;
+    stroke-width: 2px;
+  }
+  margin-left: 5px;
+}
+.btns-container:nth-child(2) .back-btn:hover {
+  background-color: #ff66c4;
+  color: white;
+  svg path {
+    stroke: white;
+  }
+}
+
+@keyframes change {
+  from {
+    height: 550px;
+  } to {
+    height: 700px;
+  }
+}
+
+@keyframes change2 {
+  from {
+    height: 700px;
+  } to {
+    height: 550px;
+  }
+}
+
+@keyframes openFromLogin {
+  from {
+    height: 500px;
+  } to {
+    height: 700px;
+  }
+}

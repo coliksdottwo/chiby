@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <title>Login | Child and Baby</title>
+    <link rel="stylesheet" href="/chiby/static/styles/general.css">
+    <link rel="stylesheet" href="/chiby/static/styles/login.css">
+    <link rel="stylesheet" href="/chiby/static/styles/sign-up.css">
+    <link rel="stylesheet" href="/chiby/static/styles/seller-sign-up.css">
+
+
+  </head>
+
+  <body>
+    <div class="main-container">
+      <div class="left-container">
+        <img src="/chiby/static/images/C (2).png" class="logo">
+      </div>
+      <div class="right-container">
+        <div class="login-container">
+          <div class="title">Welcome back!</div>
+          <div class="sub-title">Login</div>
+          <div class="login-inputs">
+            <div class="separator">
+              <label for="username">Username</label>
+              <input type="text" class="username input">
+            </div>
+            <div class="separator">
+              <label for="password">Password</label>
+              <input type="password" class="password input">
+            </div>
+            <div class="forgot-password">
+              <a href="">Forgot password?</a>
+            </div>
+            <div class="login-btn-container">
+              <button class="login-btn">LOGIN</button>
+            </div>
+          </div>
+          <hr>
+          <div class="others">
+            Don't have account yet? <button type="" class="goto-create-account">Create account</button>
+          </div>
+        </div>
+
+        <div class="sign-up-container" id="sign-up-container">
+          <div class="title">Buyer Sign Up</div>
+          <div class="sub">To create account, Please fill up all fields.</div>
+          <hr>
+          <div class="first-wave">
+            <div class="inputs-container">
+              <div class="separator">
+                <label for="firstname">First name</label>
+                <input type="text" placeholder="ex. Juan" id="fname">
+              </div>
+              <div class="separator">
+                <label for="middlename">Middle name (Optional)</label>
+                <input type="text" placeholder="ex. Dela" id="mname">
+              </div>
+              <div class="separator">
+                <label for="lastname">Last name</label>
+                <input type="text" placeholder="ex. Cruz" id="lname">
+              </div>
+              <div class="separator">
+                <label for="birthdate">Birthdate</label>
+                <input type="date" placeholder="ex. Cruz" id="bdate">
+              </div>
+              <div class="separator">
+                <label for="gender">Gender</label>
+                <select name="" id="gender">
+                  <option value="">Please select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Rather not say">Rather not say</option>
+                </select>
+              </div>
+            </div>
+            <div class="btns-container">
+              <button class="nxt-btn" id="open-wave2">
+                Next <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 5L14.15 10C14.4237 10.2563 14.6419 10.5659 14.791 10.9099C14.9402 11.2539 15.0171 11.625 15.0171 12C15.0171 12.375 14.9402 12.7458 14.791 13.0898C14.6419 13.4339 14.4237 13.7437 14.15 14L9 19" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+              </button>
+            </div>
+          </div>
+          <div class="second-wave">
+            <div class="inputs-container">
+              <div class="separator">
+                <label for="region">Region</label>
+                <select name="" id="regions">
+                  <option value="">Select Region</option>
+                </select>
+              </div>
+              <div class="separator">
+                <label for="province">Province</label>
+                <select name="" id="provinces">
+                  <option value="">Select Province</option>
+                </select>
+              </div>
+              <div class="separator">
+                <label for="city">Municipality</label>
+                <select name="" id="municipalities">
+                  <option value="">Select Municipality</option>
+                </select>
+              </div>
+              <div class="separator">
+                <label for="barangay">Barangay</label>
+                <select name="" id="barangays">
+                  <option value="">Select Barangy</option>
+                </select>
+              </div>
+              <div class="separator">
+                <label for="postal">Postal Code</label>
+                <input type="number" id="postal">
+              </div>
+            </div>
+            <div class="btns-container">
+              <button class="back-btn" id="openWave1">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M14.9991 19L9.83911 14C9.56672 13.7429 9.34974 13.433 9.20142 13.0891C9.0531 12.7452 8.97656 12.3745 8.97656 12C8.97656 11.6255 9.0531 11.2548 9.20142 10.9109C9.34974 10.567 9.56672 10.2571 9.83911 10L14.9991 5" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                Back
+              </button>
+              <button class="nxt-btn open-wave3" id="open-wave3">
+                Next <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 5L14.15 10C14.4237 10.2563 14.6419 10.5659 14.791 10.9099C14.9402 11.2539 15.0171 11.625 15.0171 12C15.0171 12.375 14.9402 12.7458 14.791 13.0898C14.6419 13.4339 14.4237 13.7437 14.15 14L9 19" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+              </button>
+            </div>
+          </div>
+          <div class="third-wave">
+            <div class="inputs-container">
+              <div class="separator">
+                <label for="email">Email</label>
+                <input type="text" placeholder="ex@gmail.com" id="email">
+              </div>
+              <div class="separator">
+                <label for="contact">Contact</label>
+                <input type="number" placeholder="ex.09*********" id="contact">
+              </div>
+              <div class="separator">
+                <label for="profile">Profile image</label>
+                <input type="file" id="pfp-img">
+              </div>
+            </div>
+            <div class="btns-container">
+              <button class="back-btn" id="back2Wave2">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M14.9991 19L9.83911 14C9.56672 13.7429 9.34974 13.433 9.20142 13.0891C9.0531 12.7452 8.97656 12.3745 8.97656 12C8.97656 11.6255 9.0531 11.2548 9.20142 10.9109C9.34974 10.567 9.56672 10.2571 9.83911 10L14.9991 5" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                Back
+              </button>
+              <button class="nxt-btn" id="open-final-wave">
+                Next <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 5L14.15 10C14.4237 10.2563 14.6419 10.5659 14.791 10.9099C14.9402 11.2539 15.0171 11.625 15.0171 12C15.0171 12.375 14.9402 12.7458 14.791 13.0898C14.6419 13.4339 14.4237 13.7437 14.15 14L9 19" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+              </button>
+            </div>
+          </div>
+          <div class="final-wave">
+            <div class="inputs-container">
+              <div class="separator">
+                <label for="username">Create username</label>
+                <input type="text" id="new-username">
+              </div>
+              <div class="separator">
+                <label for="password1">Create password</label>
+                <input type="password" id="password1">
+              </div>
+              <div class="separator">
+                <label for="password2">Confirm password</label>
+                <input type="password" id="password2">
+              </div>
+            </div>
+            <div class="btns-container">
+              <button class="back-btn" id="back2Wave3">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M14.9991 19L9.83911 14C9.56672 13.7429 9.34974 13.433 9.20142 13.0891C9.0531 12.7452 8.97656 12.3745 8.97656 12C8.97656 11.6255 9.0531 11.2548 9.20142 10.9109C9.34974 10.567 9.56672 10.2571 9.83911 10L14.9991 5" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                Back
+              </button>
+              <button class="nxt-btn" id="submit_info">
+                Create
+              </button>
+            </div>
+          </div>
+          <hr>
+          <div class="others">
+            Already have account? <button class="oprn-sign-in">Sign In</button>
+          </div>
+        </div>
+
+        <div class="sign-up-container2" id="sign-up-container2">
+          <div class="title">Seller Sign Up</div>
+          <div class="sub">To create account, Please fill up all fields.</div>
+          <hr>
+          <div class="sfirst-wave">
+            <div class="inputs-container">
+              <div class="separator">
+                <label for="firstname">First name</label>
+                <input type="text" placeholder="ex. Juan" id="sfname">
+              </div>
+              <div class="separator">
+                <label for="middlename">Middle name (Optional)</label>
+                <input type="text" placeholder="ex. Dela" id="smname">
+              </div>
+              <div class="separator">
+                <label for="lastname">Last name</label>
+                <input type="text" placeholder="ex. Cruz" id="slname">
+              </div>
+              <div class="separator">
+                <label for="birthdate">Birthdate</label>
+                <input type="date" placeholder="ex. Cruz" id="sbdate">
+              </div>
+              <div class="separator">
+                <label for="gender">Gender</label>
+                <select name="" id="sgender">
+                  <option value="">Please select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Rather not say">Rather not say</option>
+                </select>
+              </div>
+            </div>
+            <div class="btns-container">
+              <button class="nxt-btn" id="sopen-wave2">
+                Next <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 5L14.15 10C14.4237 10.2563 14.6419 10.5659 14.791 10.9099C14.9402 11.2539 15.0171 11.625 15.0171 12C15.0171 12.375 14.9402 12.7458 14.791 13.0898C14.6419 13.4339 14.4237 13.7437 14.15 14L9 19" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+              </button>
+            </div>
+          </div>
+          <div class="ssecond-wave">
+            <div class="inputs-container">
+              <div class="separator">
+                <label for="region">Region</label>
+                <select name="" id="sregions" class="region">
+                  <option value="">Select Region</option>
+                </select>
+              </div>
+              <div class="separator">
+                <label for="province">Province</label>
+                <select name="" id="sprovinces" class="prov">
+                  <option value="">Select Province</option>
+                </select>
+              </div>
+              <div class="separator">
+                <label for="city">Municipality</label>
+                <select name="" id="smunicipalities" class="city">
+                  <option value="">Select Municipality</option>
+                </select>
+              </div>
+              <div class="separator">
+                <label for="barangay">Barangay</label>
+                <select name="" id="sbarangays" class="brgy">
+                  <option value="">Select Barangy</option>
+                </select>
+              </div>
+              <div class="separator">
+                <label for="postal">Postal Code</label>
+                <input type="number" id="spostal">
+              </div>
+            </div>
+            <div class="btns-container">
+              <button class="back-btn" id="sopenWave1">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M14.9991 19L9.83911 14C9.56672 13.7429 9.34974 13.433 9.20142 13.0891C9.0531 12.7452 8.97656 12.3745 8.97656 12C8.97656 11.6255 9.0531 11.2548 9.20142 10.9109C9.34974 10.567 9.56672 10.2571 9.83911 10L14.9991 5" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                Back
+              </button>
+              <button class="nxt-btn open-wave3" id="sopen-wave3">
+                Next <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 5L14.15 10C14.4237 10.2563 14.6419 10.5659 14.791 10.9099C14.9402 11.2539 15.0171 11.625 15.0171 12C15.0171 12.375 14.9402 12.7458 14.791 13.0898C14.6419 13.4339 14.4237 13.7437 14.15 14L9 19" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+              </button>
+            </div>
+          </div>
+          <div class="sthird-wave">
+            <div class="inputs-container">
+              <div class="separator">
+                <label for="shopimg">Shop image</label>
+                <input type="file" id="shopimg">
+              </div>
+              <div class="separator">
+                <label for="shopname">Shop name</label>
+                <input type="text" placeholder="ex. Shop Mall" id="shopname">
+              </div>
+              <div class="separator">
+                <label for="email">Email</label>
+                <input type="text" placeholder="ex@gmail.com" id="semail">
+              </div>
+              <div class="separator">
+                <label for="contact">Contact</label>
+                <input type="number" placeholder="ex.09*********" id="scontact">
+              </div>
+              <div class="separator">
+                <label for="profile">Valid Id</label>
+                <input type="file" id="valid-id">
+              </div>
+            </div>
+            <div class="btns-container">
+              <button class="back-btn" id="sback2Wave2">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M14.9991 19L9.83911 14C9.56672 13.7429 9.34974 13.433 9.20142 13.0891C9.0531 12.7452 8.97656 12.3745 8.97656 12C8.97656 11.6255 9.0531 11.2548 9.20142 10.9109C9.34974 10.567 9.56672 10.2571 9.83911 10L14.9991 5" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                Back
+              </button>
+              <button class="nxt-btn" id="sopen-final-wave">
+                Next <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 5L14.15 10C14.4237 10.2563 14.6419 10.5659 14.791 10.9099C14.9402 11.2539 15.0171 11.625 15.0171 12C15.0171 12.375 14.9402 12.7458 14.791 13.0898C14.6419 13.4339 14.4237 13.7437 14.15 14L9 19" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+              </button>
+            </div>
+          </div>
+          <div class="sfinal-wave">
+            <div class="inputs-container">
+              <div class="separator">
+                <label for="username">Create username</label>
+                <input type="text" id="snew-username">
+              </div>
+              <div class="separator">
+                <label for="password1">Create password</label>
+                <input type="password" id="spassword1">
+              </div>
+              <div class="separator">
+                <label for="password2">Confirm password</label>
+                <input type="password" id="spassword2">
+              </div>
+            </div>
+            <div class="btns-container">
+              <button class="back-btn" id="sback2Wave3">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M14.9991 19L9.83911 14C9.56672 13.7429 9.34974 13.433 9.20142 13.0891C9.0531 12.7452 8.97656 12.3745 8.97656 12C8.97656 11.6255 9.0531 11.2548 9.20142 10.9109C9.34974 10.567 9.56672 10.2571 9.83911 10L14.9991 5" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                Back
+              </button>
+              <button class="nxt-btn" id="ssubmit_info">
+                Create
+              </button>
+            </div>
+          </div>
+          <hr>
+          <div class="others">
+            Already have account? <button class="open-sign-in2">Sign In</button>
+          </div>
+        </div>
+
+
+      </div>
+
+      <div class="notifier">
+        <div class="notif-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M7.493 0.015 C 7.442 0.021,7.268 0.039,7.107 0.055 C 5.234 0.242,3.347 1.208,2.071 2.634 C 0.660 4.211,-0.057 6.168,0.009 8.253 C 0.124 11.854,2.599 14.903,6.110 15.771 C 8.169 16.280,10.433 15.917,12.227 14.791 C 14.017 13.666,15.270 11.933,15.771 9.887 C 15.943 9.186,15.983 8.829,15.983 8.000 C 15.983 7.171,15.943 6.814,15.771 6.113 C 14.979 2.878,12.315 0.498,9.000 0.064 C 8.716 0.027,7.683 -0.006,7.493 0.015 M8.853 1.563 C 9.967 1.707,11.010 2.136,11.944 2.834 C 12.273 3.080,12.920 3.727,13.166 4.056 C 13.727 4.807,14.142 5.690,14.330 6.535 C 14.544 7.500,14.544 8.500,14.330 9.465 C 13.916 11.326,12.605 12.978,10.867 13.828 C 10.239 14.135,9.591 14.336,8.880 14.444 C 8.456 14.509,7.544 14.509,7.120 14.444 C 5.172 14.148,3.528 13.085,2.493 11.451 C 2.279 11.114,1.999 10.526,1.859 10.119 C 1.618 9.422,1.514 8.781,1.514 8.000 C 1.514 6.961,1.715 6.075,2.160 5.160 C 2.500 4.462,2.846 3.980,3.413 3.413 C 3.980 2.846,4.462 2.500,5.160 2.160 C 6.313 1.599,7.567 1.397,8.853 1.563 M7.706 4.290 C 7.482 4.363,7.355 4.491,7.293 4.705 C 7.257 4.827,7.253 5.106,7.259 6.816 C 7.267 8.786,7.267 8.787,7.325 8.896 C 7.398 9.033,7.538 9.157,7.671 9.204 C 7.803 9.250,8.197 9.250,8.329 9.204 C 8.462 9.157,8.602 9.033,8.675 8.896 C 8.733 8.787,8.733 8.786,8.741 6.816 C 8.749 4.664,8.749 4.662,8.596 4.481 C 8.472 4.333,8.339 4.284,8.040 4.276 C 7.893 4.272,7.743 4.278,7.706 4.290 M7.786 10.530 C 7.597 10.592,7.410 10.753,7.319 10.932 C 7.249 11.072,7.237 11.325,7.294 11.495 C 7.388 11.780,7.697 12.000,8.000 12.000 C 8.303 12.000,8.612 11.780,8.706 11.495 C 8.763 11.325,8.751 11.072,8.681 10.932 C 8.616 10.804,8.460 10.646,8.333 10.580 C 8.217 10.520,7.904 10.491,7.786 10.530 " stroke="none" fill-rule="evenodd" fill="#000000"></path></g></svg>
+        </div>
+        <div class="notif-msg">Account does not recognized! please try again</div>
+      </div>
+
+      <div class="sign-up-option-container">
+        <div class="option-container">
+          <div class="title">Create account as?</div>
+          <div class="opt">
+            <button class="opt-btn buy">Buyer</button>
+            <button class="opt-btn sel">Seller</button>
+          </div>
+          <button class="close-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>            
+          </button>
+        </div>
+      </div>
+      
+      <div class="success-note" id="success-note">
+        <div class="notif-icon">
+          <svg width="64px" height="64px" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path fill="#000000" d="M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896zm-55.808 536.384-99.52-99.584a38.4 38.4 0 1 0-54.336 54.336l126.72 126.72a38.272 38.272 0 0 0 54.336 0l262.4-262.464a38.4 38.4 0 1 0-54.272-54.336L456.192 600.384z"></path></g></svg>
+        </div>
+        <div class="suc-notif-msg" id="succ-msg">Account created successfully!</div>
+      </div>
+
+    </div>
+
+
+
+    <script src="/chiby/static/scripts/login.js"></script>
+    <script src="/chiby/static/scripts/create-seller.js"></script>
+  </body>
+</html>

@@ -1,0 +1,214 @@
+body {
+  background-color: #F5F5F5;
+}
+
+.profile-options {
+  position: relative;
+  display: block;
+}
+.mains {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: start;
+  justify-content: space-around;
+  flex-direction: column;
+
+  border: solid 1px lightgray;
+  padding: 20px;
+}
+.mains button {
+  background-color: transparent;
+  border: none;
+  font-family: Manrope;
+  font-size: 16px;
+
+}
+.mains button:hover {
+  color: #38B6FF;
+}
+.profile-optionss {
+  position: absolute;
+  background-color: rgb(255, 255, 255);
+  right: 130px;
+  top: -94px;
+  z-index: 101;
+  padding: 2px;
+
+  display: none;
+
+  
+}
+
+.active-nig {
+  color: #38B6FF;
+}
+
+
+.profile-info-container {
+  display: flex;
+  align-items: top;
+  justify-content: center;
+  position: relative;
+  margin-top: 150px;
+}
+
+.profile-nav {
+  padding: 20px;
+  
+  width: 240px;
+}
+.info-container {
+  background-color: white;
+  display: block;
+  padding: 20px;
+  width: 1300px;
+}
+
+.profile {
+  width: 70px;
+  height: 70px;
+  border-radius: 100%;
+  margin-right: 10px;
+}
+
+.user-info {
+  display: flex;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: solid 1px lightgray;
+}
+.username {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.profile-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.profile-btns button {
+  background-color: transparent;
+  border: none;
+  font-family: Manrope;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.btn-icon {
+  height: 12px;
+  margin-right: 8px;
+}
+.content-title {
+  font-size: 20px;
+  font-weight: 700;
+
+  border-bottom: solid 1px lightgray;
+  padding-bottom: 20px;
+}
+
+.content-container {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+}
+
+.info-t {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  color: rgb(124, 124, 124);
+}
+.info-t span {
+  margin-bottom: 15px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  margin-left: 20px;
+}
+.info div {
+  margin-bottom: 15px;
+}
+
+.change-password-container {
+  position: absolute;
+  background-color: rgba(128, 128, 128, 0.479);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(100vh - 150px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.change-password-main {
+  background-color: white;
+  height: 400px;
+  width: 500px;
+}
+.form-inp {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+}
+.form-inp input{
+  margin-bottom: 20px;
+  border: solid 1px lightgray;
+  font-family: Manrope;
+  padding: 10px;
+  font-size: 16px;
+  width: 300px;
+  outline: none;
+}
+.close-bt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.close-bt button {
+  background-color: red;
+  font-family: Manrope;
+  border: none;
+  color: white;
+  padding: 10px;
+}
+.save-inf {
+  background-color: green;
+  font-family: Manrope;
+  font-size: 15px;
+  border: none;
+  padding: 13px 20px;
+  width: 300px;
+  margin-top: 20px;
+  color: white;
+}
+
+.rate-form{
+  display: flex;
+  flex-direction: column;
+
+}
+.comment-input{
+  border: solid 1px lightgray;
+  font-size: 15px;
+  padding: 10px 20px;
+  outline: none;
+  margin-bottom: 20px;
+  resize: none;
+  height: 100px;
+  font-family: Manrope;
+}
+.comment-input:focus {
+  outline: solid 1px #38B6FF;
+}

@@ -1,0 +1,112 @@
+.outer-container {
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+
+
+.best-seller-babyClothes { 
+
+  display: grid;
+  grid-template-rows: 40px 1fr;
+  height: 380px;
+  row-gap: 5px;
+}
+.top-btn-container {
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.top-btn-container .title {
+  font-size: 17px;
+  font-weight: 700;
+}
+.top-btn-container button {
+  background-color: transparent;
+  border: solid 2px #5ce1e6;
+  font-size: 15px;
+  padding: 5px 10px;
+  color: #5ce1e6;
+  font-weight: 600;
+  border-radius: 5px;
+}
+.top-btn-container button:hover {
+  background-color: #5ce1e6;
+  color: white;
+}
+.item-img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+.item {
+  border-right: solid 1px lightgray;
+  position: relative;
+  background-color: white;
+}
+.stocks-counter {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.61);
+  color: white;
+  font-size: 14px;
+  top: 0;
+  left: 0;
+  padding: 3px;
+}
+
+.items-container {
+  display: grid;
+  grid-template-columns: repeat(7, 200px);
+  border: solid 1px lightgray;
+  border-right: none;
+}
+
+.item-info {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+.item-name {
+  height: 30px;
+  margin-bottom: 2px;
+  font-size: 15px;
+  width: 100%;
+  
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.item-price {
+  font-size: 18px;
+  margin-bottom: 10px;
+  
+  font-weight: 700;
+}
+.add-to-cart-btn {
+  background-color: #5ce1e6;
+  border: none;
+  color: white;
+  height: 40px;
+  width: 100%;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  
+}
+
+.added-to-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #53c1c5;
+}
+.add-to-cart-btn:hover {
+  background-color: #53c1c5;
+}

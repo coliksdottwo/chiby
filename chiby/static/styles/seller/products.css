@@ -1,0 +1,356 @@
+.top-content {
+  margin-top: 110px;
+  margin-left: 300px;
+  margin-right: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+}
+.title-content {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgb(78, 78, 78);
+}
+.add-product-opener {
+  background-color: transparent;
+  border: solid 2px rgb(40, 152, 216);
+  border-radius: 5px;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgb(40, 152, 216);
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.add-product-opener svg {
+  margin-right: 5px;
+  fill:  rgb(40, 152, 216);
+  transition: all 0.15s;
+}
+.add-product-opener:hover {
+  background-color: rgb(40, 152, 216);
+  color: white;
+  svg {
+    fill: white;
+  }
+}
+.table-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 10%;
+  object-fit: cover;
+}
+.products-table {
+  margin-left: 300px;
+  background-color: white;
+  margin-right: 30px;
+  margin-top: 30px;
+  height: calc(100vh - 220px);
+  border-radius: 20px;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+}
+.prod {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 200px) 1fr repeat(3, 200px);
+  text-align: center;
+  padding: 10px;
+  align-items: center;
+}
+.edit-product-opener {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 15px;
+  color: green;
+  border: solid 2px green;
+  font-weight: 600;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.edit-product-opener svg {
+  margin-right: 5px;
+  fill: green;
+  transition: all 0.15s;
+}
+.edit-product-opener:hover {
+  background-color: green;
+  color: white;
+  svg {
+    fill: white;
+  }
+}
+.prod-bud {
+  height: calc(100vh - 290px);
+  overflow-y: scroll;
+  display: block;
+  width: 100%;
+}
+
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-product-container {
+  background-color: rgba(0, 0, 0, 0.356);
+  position: fixed;
+  z-index: 101;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.main-edit-prod {
+  background-color: white;
+  padding: 20px;
+  border-radius: 20px;
+}
+.edit-contents-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.close-edit {
+  border: solid 2px red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border-radius: 5px;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.close-edit svg {
+  fill: red;
+}
+.close-edit:hover {
+  background-color: red;
+  color: white;
+  svg {
+    fill: white;
+  }
+}
+
+.edit-left-contents {
+  font-size: 18px;
+  font-weight: 600;
+}
+.prod-img {
+  width: 150px;
+  height: 150px;
+}
+.form-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+.inputs {
+  display: flex;
+  flex-direction: column;
+}
+.inputs label {
+  font-size: 15px;
+  color: gray;
+}
+.inputs input {
+  font-size: 15px;
+  padding: 13px 20px;
+  width: 350px;
+  border: solid 1px lightgray;
+  outline: none;
+}
+.form {
+  margin-top: 20px;
+}
+.but-cont {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20PX;
+}
+.update-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:10px 20px;
+  border: solid 2px green;
+  border-radius: 5px;
+  color: green;
+  font-size: 15px;
+  font-weight: 600;
+  background-color: transparent;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.update-btn svg {
+  margin-right: 5px;
+  fill: green;
+  transition: all 0.15s;
+}
+.update-btn:hover {
+  background-color: green;
+  color: white;
+  svg {
+    fill: white;
+  }
+}
+.inputs:nth-child(2) {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+
+.add-product-container {
+  background-color: rgba(0, 0, 0, 0.356);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  right: 0;
+  bottom: 0;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.main-add-prod {
+  background-color: white;
+  padding: 20px;
+  border-radius: 20px;
+}
+.close-add-product {
+  border: solid 2px red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border-radius: 5px;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.close-add-product svg {
+  fill: red;
+}
+.close-add-product:hover {
+  background-color: red;
+  color: white;
+  svg {
+    fill: white;
+  }
+}
+.add-product-form {
+  margin-top: 20px;
+}
+
+.separator {
+  display: flex;
+}
+.prods {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+.prods label{
+  font-size: 14px;
+  color: gray;
+  margin-bottom: 3px;
+}
+.prods input[type='text'],
+.prods select{
+  padding: 13px;
+  border: solid 1px lightgray;
+  width: 230px;
+  outline: none;
+  border-radius: 5px;
+  font-size: 15px;
+  background-color: rgb(241, 241, 241);
+}
+.prods input[type='text']:focus,
+.prods select:focus {
+  outline: solid 1px green;
+}
+.prods:nth-child(2) {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+input[type="file"]::file-selector-button {
+  background-color: green;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: Manrope;
+  margin-right: 10px;
+}
+textarea {
+  resize: none;
+  width: 100%;
+  border: solid 1px lightgray;
+  height: 100px;
+  padding: 10px;
+  outline: none;
+  font-size: 15px;
+  background-color: rgb(241, 241, 241);
+  border-radius: 5px;
+}
+textarea:focus {
+  outline: solid 1px green;
+}
+.tes {
+  width: 100%;
+}
+.add-product-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+.add-btn {
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  width: 200px;
+  font-size: 15px;
+  font-weight: 600;
+  color: green;
+  border: solid 2px green;
+  border-radius: 8px;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.add-btn svg {
+  margin-right: 5px;
+  fill: green;
+  transition: all 0.15s;
+}
+.add-btn:hover {
+  background-color: green;
+  color: white;
+  svg {
+    fill: white;
+  }
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

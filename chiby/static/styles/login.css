@@ -1,0 +1,243 @@
+.main-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  height: 100vh;
+  position: relative;
+}
+.left-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.left-container .logo {
+  width: 1000px;
+}
+
+.right-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-container {
+  background-color: white;
+  height: 500px;
+  width: 450px;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+ 
+}
+.title {
+  font-size: 16px;
+  color:  rgb(48, 48, 48);
+}
+.sub-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: rgb(48, 48, 48);
+}
+.separator label {
+  font-size: 15px;
+  color: gray;
+  margin-bottom: 5px;
+}
+.login-inputs {
+  margin-top: 20px;
+}
+.separator {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+.separator .input {
+  font-size: 15px;
+  border: solid 1px lightgray;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.forgot-password {
+  text-align: end;
+  margin-bottom: 20px;
+}
+.forgot-password a {
+  font-size: 15px;
+  text-decoration: none;
+  color: rgb(48, 48, 48);
+}
+.login-btn-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-btn-container .login-btn {
+  font-size: 15px;
+  letter-spacing: 1px;
+  width: 100%;
+  border: none;
+  padding: 12px;
+  color: white;
+  background-color: #5ce1e6;
+  border-radius: 5px;
+  font-weight: 900;
+}
+hr {
+  margin-bottom: 30px;
+  margin-top: 30px;
+}
+.others {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.others button {
+  font-size: 15px;
+  background-color: transparent;
+  border: none;
+  margin-left: 10px;
+  color: #ff66c4;
+  font-weight: 700;
+}
+
+.sign-up-option-container {
+  background-color: rgba(0, 0, 0, 0.438);
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+
+  display: none;
+}
+
+
+.option-container {
+  background-color: white;
+  padding: 20px;
+  position: relative;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+.opt-btn {
+  font-size: 15px;
+  padding: 10px;
+  width: 100px;
+  margin: 5px;
+  border-radius: 5px;
+}
+.buy {
+  background-color: transparent;
+  border: solid 2px #5ce1e6;
+  color: #5ce1e6;
+  font-weight: 600;
+}
+.sel {
+  background-color: white;
+  border: solid 2px #ff66c4;
+  color: #ff66c4;
+  font-weight: 600;
+}
+.buy:hover {
+  background-color: #5ce1e6;
+  color: white;
+}
+.sel:hover {
+  background-color: #ff66c4;
+  color: white;
+}
+
+
+
+.option-container .close-btn {
+  position: absolute;
+  background-color: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  right: 1px;
+  top: 1px;
+}
+.close-btn svg {
+  height: 30px;
+  width: 30px;
+  stroke: red;
+
+}
+
+.notifier {
+  position: absolute;
+  background-color: rgb(255, 201, 201);
+  right: 100px;
+  top: 100px;
+  padding: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+  border-radius: 5px;
+  display: none;
+}
+.notifier .notif-icon svg {
+  width: 30px;
+  height: 30px;
+
+  path {
+    fill: red;
+  }
+
+}
+.notif-msg {
+  margin-left: 10px;
+  max-width: 300px;
+  font-size: 15px;
+}
+
+@keyframes openFromSignUp {
+  from {
+    height: 700px;
+  } to {
+    height: 500px;
+  }
+}
+.success-note {
+  position: absolute;
+  background-color: rgb(196, 255, 196);
+  right: 100px;
+  top: 100px;
+  padding: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+  border-radius: 5px;
+  display: none;
+}
+.success-note .notif-icon svg {
+  width: 40px;
+  height: 40px;
+
+  path {
+    fill: green;
+  }
+
+}
+.suc-notif-msg {
+  margin-left: 10px;
+  max-width: 300px;
+  font-size: 15px;
+}

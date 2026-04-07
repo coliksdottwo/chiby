@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voucher | Child and Baby</title>
+
+
+  <link rel="stylesheet" href="/chiby/static/styles/seller/nav.css">
+  <link rel="stylesheet" href="/chiby/static/styles/seller/voucher.css">
+  <link rel="stylesheet" href="/chiby/static/styles/seller/table.css">
+
+</head>
+<body>
+  <div class="logout-container">
+    <div class="inner">
+      <p>Are you sure you want to logout?</p>
+      <div class="logout-options">
+        <a href="{{url_for('auth_bp.logout')}}"><button class="log-btn yes">Yes</button></a>
+        <button class="log-btn no">No</button>
+      </div>
+    </div>
+  </div>
+  <div class="side-navigation">
+    <div class="nav-top">
+      <img src="/chiby/static/images/C (2).png" class="nav-logo">
+    </div>
+    <div class="nav-mid">
+      <a href="{{url_for('seller_bp.seller_dashboard')}}" class="nav-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#585858"><path d="M120-520v-320h320v320H120Zm0 400v-320h320v320H120Zm400-400v-320h320v320H520Zm0 400v-320h320v320H520ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="{{url_for('seller_bp.products_page')}}" class="nav-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#585858"><path d="M200-80q-33 0-56.5-23.5T120-160v-451q-18-11-29-28.5T80-680v-120q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v120q0 23-11 40.5T840-611v451q0 33-23.5 56.5T760-80H200Zm0-520v440h560v-440H200Zm-40-80h640v-120H160v120Zm200 280h240v-80H360v80Zm120 20Z"/></svg>
+        <span>Products</span>
+      </a>
+      <a href="{{url_for('seller_bp.orders_page')}}" class="nav-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#585858"><path d="M160-160v-516L82-846l72-34 94 202h464l94-202 72 34-78 170v516H160Zm240-280h160q17 0 28.5-11.5T600-480q0-17-11.5-28.5T560-520H400q-17 0-28.5 11.5T360-480q0 17 11.5 28.5T400-440ZM240-240h480v-358H240v358Zm0 0v-358 358Z"/></svg>
+        <span>Orders</span>
+      </a>
+      <a href="{{url_for('seller_bp.manage_delivery_page')}}" class="nav-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#585858"><path d="M240-160q-50 0-85-35t-35-85H40v-440q0-33 23.5-56.5T120-800h560v160h120l120 160v200h-80q0 50-35 85t-85 35q-50 0-85-35t-35-85H360q0 50-35 85t-85 35Zm0-80q17 0 28.5-11.5T280-280q0-17-11.5-28.5T240-320q-17 0-28.5 11.5T200-280q0 17 11.5 28.5T240-240ZM120-360h32q17-18 39-29t49-11q27 0 49 11t39 29h272v-360H120v360Zm600 120q17 0 28.5-11.5T760-280q0-17-11.5-28.5T720-320q-17 0-28.5 11.5T680-280q0 17 11.5 28.5T720-240Zm-40-200h170l-90-120h-80v120ZM360-540Z"/></svg>
+        <span>Manage Delivery</span>
+      </a>
+      <a href="{{url_for('seller_bp.sales_report_page')}}" class="nav-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#585858"><path d="M120-120v-80l80-80v160h-80Zm160 0v-240l80-80v320h-80Zm160 0v-320l80 81v239h-80Zm160 0v-239l80-80v319h-80Zm160 0v-400l80-80v480h-80ZM120-327v-113l280-280 160 160 280-280v113L560-447 400-607 120-327Z"/></svg>
+        <span>Sales Report</span>
+      </a>
+      <a href="{{url_for('seller_bp.seller_voucher')}}" class="nav-btn active">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#585858"><path d="M160-280v80h640v-80H160Zm0-440h88q-5-9-6.5-19t-1.5-21q0-50 35-85t85-35q30 0 55.5 15.5T460-826l20 26 20-26q18-24 44-39t56-15q50 0 85 35t35 85q0 11-1.5 21t-6.5 19h88q33 0 56.5 23.5T880-640v440q0 33-23.5 56.5T800-120H160q-33 0-56.5-23.5T80-200v-440q0-33 23.5-56.5T160-720Zm0 320h640v-240H596l84 114-64 46-136-184-136 184-64-46 82-114H160v240Zm200-320q17 0 28.5-11.5T400-760q0-17-11.5-28.5T360-800q-17 0-28.5 11.5T320-760q0 17 11.5 28.5T360-720Zm240 0q17 0 28.5-11.5T640-760q0-17-11.5-28.5T600-800q-17 0-28.5 11.5T560-760q0 17 11.5 28.5T600-720Z"/></svg>
+        <span>Voucher</span>
+      </a>
+      <a href="{{url_for('seller_bp.seller_chat')}}" class="nav-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#585858"><path d="M320-520q17 0 28.5-11.5T360-560q0-17-11.5-28.5T320-600q-17 0-28.5 11.5T280-560q0 17 11.5 28.5T320-520Zm160 0q17 0 28.5-11.5T520-560q0-17-11.5-28.5T480-600q-17 0-28.5 11.5T440-560q0 17 11.5 28.5T480-520Zm160 0q17 0 28.5-11.5T680-560q0-17-11.5-28.5T640-600q-17 0-28.5 11.5T600-560q0 17 11.5 28.5T640-520ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></svg>
+        <span>Chat</span>
+      </a>
+    </div>
+    <div class="nav-bot">
+      <a class="nav-btn logout-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/></svg>
+        <span>Logout</span>
+      </a>
+    </div>
+  </div>
+  <div class="top-navigation">
+    <div class="nav-left">
+      Welcome, <span>{{current_seller_info['username']}}!</span>
+    </div>
+    <div class="nav-right">
+      <a href="{{url_for('seller_bp.seller_profile')}}" class="the-content">
+        <div class="img-container">
+          <img src="{{current_seller_info['shop_image']}}" class="pfp-img">
+        </div>
+        <div class="name-role">
+          <div class="name">{{current_seller_info['fullname']}}</div>
+          <div class="role">Seller</div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="top-content">
+    <div class="left-part">Vouchers</div>
+    <button class="add-voucher-opener">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#585858"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+      <span>Add Voucher</span>
+    </button>
+  </div>
+  <div class="voucher-table-container">
+    <table>
+      <thead class="header">
+        <tr class="bus">
+          <th>Voucher Name</th>
+          <th>Voucher Code</th>
+          <th>Discount</th>
+          <th>Validity Start</th>
+          <th>Validity End</th>
+          <th>Minimum Spend</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody class="budyy">
+        {% for v in vouchers %}
+        <tr class="bus bud">
+            <td>{{ v.vname }}</td>
+            <td>{{ v.vcode }}</td>
+            <td>{{ v.discount }}%</td>
+            <td>{{ v.validity_start }}</td>
+            <td>{{ v.validity_end }}</td>
+            <td>&#8369; {{ v.min_order_value }}</td>
+            <td>{{ v.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+  </div>
+
+  <div class="add-voucher-container">
+    <div class="main-add-voucher-container">
+      <div class="add-voucher-content">
+        <div class="left-part">Add Voucher</div>
+        <button class="close-voucher">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#585858"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+        </button>
+      </div>
+      <div class="form-container">
+        <form method="POST" action="add_voucher">
+          <input type="hidden" value="{{current_seller_info['seller_id']}}" name="seller_id">
+          <div class="separator">
+            <div class="inputs">
+              <label for="voucher-name">Voucher name</label>
+              <input type="text" name="voucher-name" required>
+            </div>
+            <div class="inputs">
+              <label for="voucher-code">Voucher code</label>
+              <input type="text" name="voucher-code" required  >
+            </div>
+          </div>
+          <div class="separator">
+            <div class="inputs">
+              <label for="discount">Discount % </label>
+              <input type="number" name="discount" required>
+            </div>
+            <div class="inputs">
+              <label for="min-spend">Minimum Spend</label>
+              <input type="number" name="min-spend" required>
+            </div>
+          </div>
+          <div class="separator">
+            <div class="inputs">
+              <label for="start">Validity Start</label>
+              <input type="date" name="start" required>
+            </div>
+            <div class="inputs">
+              <label for="end">Validity End</label>
+              <input type="date" name="end" required>
+            </div>
+          </div>
+          <div class="add-container">
+            <button type="submit" class="add-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#585858"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+              <span>Add Voucher</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/chiby/static/scripts/logout.js"></script>
+  <script src="/chiby/static/scripts/seller-scripts/voucher.js"></script>
+
+</body>
+</html>

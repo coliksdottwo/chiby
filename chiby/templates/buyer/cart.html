@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chiby | Cart</title>
+    <link rel="icon" href="/chiby/static/images/C (2).png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/chiby/static/styles/general.css">
+    <link rel="stylesheet" href="/chiby/static/styles/buyer/cart.css">
+  </head>
+  <body>
+    <div class="cart-nav-container">
+      <div class="logo-container">
+        <a href=""><img src="/chiby/static/images/C (2).png" class="cart-logo"></a>
+        <span class="line">|</span>
+        <span class="help">Shopping Cart</span>
+      </div>
+    </div>
+    <div class="product-container js-display">
+      {% for product in cart_items %}
+      <div class="items">
+          <div class="check">
+            <input type="checkbox" class="checkbox js-checkbox" data-price="{{ product.product_price }}" data-quantity="{{ product.quantity }}" checked>
+          </div>
+          <div class="item-container2">
+            <div class="product-img-container">
+              {% if product.item_variant == product.variant1 %}
+              <img name="product-img" value="{{ product.res_img1 }}" src="{{ product.res_img2 }}" class="product-img js-img-btn" data-product-id="{{ product.id }}">
+              {% elif product.item_variant == product.variant2 %}
+              <img name="product-img" value="{{ product.res_img2 }}" src="{{ product.res_img1 }}" class="product-img js-img-btn" data-product-id="{{ product.id }}">
+              {% elif product.item_variant == product.variant3 %}
+              <img name="product-img" value="{{ product.product_img }}" src="{{ product.product_img }}" class="product-img js-img-btn" data-product-id="{{ product.id }}">
+              {% else %}
+              <img name="product-img" value="{{ product.product_img }}" src="{{ product.product_img }}" class="product-img js-img-btn" data-product-id="{{ product.id }}">
+              {% endif %}
+              
+            </div>
+            <div class="product-info">
+                
+                <div class="product-name">{{ product.product_name }}</div>
+                <div class="size-container">Variant: {{ product.item_variant }}</div>
+                <div class="quantity-selector">
+                    <button data-stock="{{product.product_stock}}" data-product-id="{{product.cart_id}}" class="sub-btn js-sub"><svg width="64px" height="64px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M6 12L18 12" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg></button>
+                    <input type="text" class="quantity-input" value="{{ product.quantity }}" readonly>
+                    <button data-stock="{{product.product_stock}}" data-product-id="{{product.cart_id}}" class="add-btn js-add"><svg width="81px" height="81px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M4 12H20M12 4V20" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg></button>
+                </div>
+                <div class="price">
+                    ₱ {{ product.product_price }}
+                </div>
+                <div>
+                    <form method="post" action="remove_item">
+                        <input type="hidden" name="cart_id" value={{product.cart_id}}>
+                        <button type="submit" class="remove-btn js-remove">Remove</button>
+                    </form>
+                </div>
+            </div>
+          </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="checkout-nav">
+      <div class="voucher-container">
+        <input type="text" class="voucher-input">
+        <button class="use-btn">Use Voucher</button>
+      </div>
+      <div class="checkout-container">
+        <div class="checkout-info-container">
+          <div>Total Items: <span id="totalItems">{{ totalItems }}</span></div>
+          <div>Total Price: ₱ <span id="totalPrice">{{ totalPrice }}</span></div>
+        </div>
+        <div class="checkout-btn-container">
+          {% if cart_items %}
+          <form action="update_cart" method="post">
+            {% for products in cart_items %}
+              <input type="hidden" value="{{products.id}}" name="prod-id">
+              <input type="hidden" value="{{products.product_price}}" name="prod_price" data-prod-price="{{products.cart_id}}">
+              <input type="hidden" value="{{products.quantity}}" class="cart_id{{products.cart_id}}" name="product-quantity" data-cart-id="{{products.cart_id}}">
+              <input type="hidden" value="{{products.cart_id}}" name="cart_id">
+            {% endfor %}
+            <button type="submit">Checkout</button>
+          </form>
+          {% else %}
+          <button style="background-color: gray; ">Checkout</button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <script>
+      
+      const addBtns = document.querySelectorAll('.js-add');
+      const subBtns = document.querySelectorAll('.js-sub');
+
+      const totalItems = document.getElementById('totalItems')
+      const totalPrice = document.getElementById('totalPrice')
+
+      addBtns.forEach(button => {
+        button.addEventListener('click', () => {
+          const productId = button.getAttribute('data-product-id');
+          
+          const prodPrice = document.querySelector(`input[data-prod-price='${productId}']`)
+          const quanttityInput = document.querySelector(`input[data-cart-id='${productId}']`)
+          const cart_id = quanttityInput.dataset.cartId;
+          console.log('prod ID',productId, '', cart_id)
+          const qquantity = document.querySelector(`.cart_id${cart_id}`)
+          const stocks = button.getAttribute('data-stock')
+          
+
+          
+
+          if (productId === cart_id) {
+              const quantityInput = button.parentElement.querySelector('.quantity-input');
+              let quantity = parseInt(quantityInput.value);
+              let cartItemQauntity = parseInt(qquantity.value);
+              let productPrice = parseInt(prodPrice.value)
+
+              if (stocks > quantity && quantity < 10) {
+                quantity++;
+                quantityInput.value = quantity;
+                qquantity.value = quantity;
+                
+                let text = totalItems.innerText;
+                let outPrice = totalPrice.innerText;
+
+
+
+                totalItems.innerText = parseInt(text) + 1;
+                totalPrice.innerHTML = parseInt(outPrice) + productPrice;
+              } else {
+                alert('You have selected the maximum amount of product you can buy.')
+              }
+
+              
+            }
+        });
+      });
+
+      subBtns.forEach(button => {
+        button.addEventListener('click', () => {
+          const productId = button.getAttribute('data-product-id');
+          const quanttityInput = document.querySelector(`input[data-cart-id='${productId}']`)
+          const prodPrice = document.querySelector(`input[data-prod-price='${productId}']`)
+          const cart_id = quanttityInput.dataset.cartId;
+          console.log('prod ID',productId, '', cart_id)
+          const qquantity = document.querySelector(`.cart_id${cart_id}`)
+          const stocks = button.getAttribute('data-stock')
+
+          if (productId === cart_id) {
+              const quantityInput = button.parentElement.querySelector('.quantity-input');
+              let quantity = parseInt(quantityInput.value);
+              let cartItemQauntity = parseInt(qquantity.value);
+              let productPrice = parseInt(prodPrice.value)
+              
+              if (quantity > 1) {
+                quantity--;
+                quantityInput.value = quantity;
+                qquantity.value = quantity;
+
+                let text = totalItems.innerText;
+                let outPrice = totalPrice.innerText;
+
+                
+
+                totalItems.innerText = parseInt(text) - 1;
+                totalPrice.innerHTML = parseInt(outPrice) - productPrice;
+              }
+            }
+        });
+      });
+    </script>
+
+  </body>
+</html>

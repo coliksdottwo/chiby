@@ -1,0 +1,238 @@
+.outer-container {
+  margin-top: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.item-container {
+  display: grid;
+  grid-template-columns: 650px 500px;
+  
+  gap: 10px;
+  background-color: white;
+}
+.left-container {
+  padding: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+.right-container {
+  padding: 10px;
+  padding-right: 30px;
+  display: flex;
+  flex-direction: column;
+}
+.star-icon {
+  width: 20px;
+}
+
+.item-img {
+  width: 610px;
+  height: 610px;
+  border: solid 1px lightgray;
+  object-fit: contain;
+}
+.res-img {
+  width: 70px;
+  height: 70px;
+  border: solid 1px lightgray;
+  object-fit: cover;
+  background-color: white;
+}
+.res-img:nth-child(2) {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.reserved-imgs {
+  position: absolute;
+  left: 10px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.item-name {
+  height: 130px;
+  font-size: 25px;
+  font-weight: 600;
+  overflow: hidden;
+}
+.item-reviews {
+  display: flex;
+  margin-top: 10px;
+  align-items: center;
+}
+.item-reviews .avrg {
+  font-size: 20px;
+  margin-right: 20px;
+}
+.item-reviews .count {
+  font-size: 20px;
+  margin-left: 20px;
+}
+
+.item-price {
+  background-color: rgb(247, 247, 247);
+  margin-top: 20px;
+  font-size: 30px;
+  padding: 10px;
+  font-weight: 900;
+}
+.item-opts {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+.item-opts .helper {
+  font-size: 15px;
+  margin-bottom: 5px;
+  color: gray;
+}
+.item-opts .opts {
+  display: flex;
+
+}
+.item-opts .opts .optbtn {
+  font-size: 15px;
+  background-color: transparent;
+  padding: 10px;
+  margin-right: 10px;
+  border-radius: 5px;
+  border: solid 2px rgb(204, 204, 204);
+  background-color: rgb(245, 245, 245);
+}
+.item-opts .opts .optbtn:focus {
+  border: solid 2px #5ce1e6;
+}
+.item-quantity {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+}
+.item-quantity .helper {
+  font-size: 15px;
+  color: gray;
+  margin-right: 10px;
+}
+.item-quantity .quant {
+  padding: 3px;
+  border: solid 2px lightgray;
+  border-radius: 5px;
+  font-size: 15px;
+  width: 50px;
+}
+.add-2crt-btn-container {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+.add-2crt-btn-container .add-to-cart-btn {
+  background-color: #5ce1e6;
+  border: none;
+  color: white;
+  padding: 13px 20px;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 5px;
+  width: 200px;
+}
+
+.sub-container {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.seller-info-container {
+  width: 1160px;
+  background-color: white;
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+}
+.seller-info-container hr {
+  border: none;
+  background-color: lightgray;
+  width: 1px;
+  height: 80px;
+  margin-left: 20px;
+  margin-right: 20px;
+}
+.seller-pfp {
+  width: 80px;
+  height: 80px;
+  border-radius: 100%;
+}
+.shop-info .shop-name {
+  font-size: 20px;
+  font-weight: 700;
+
+}
+.shop-info .seller-username {
+  font-size: 15px;
+  color: gray;
+}
+
+.item-description {
+  background-color: white;
+  width: 1160px;
+  padding: 20px;
+}
+.part-title {
+  background-color: rgb(245, 245, 245);
+  padding: 5px;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.item-description .description {
+  padding: 5px;
+  font-size: 15px;
+}
+.item-reviews-com {
+  background-color: white;
+  width: 1160px;
+  padding: 20px;
+}
+.b-pfp {
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  margin-right: 10px;
+}
+.buyer-review {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+
+  border-bottom: solid 1px lightgray;
+  padding-bottom: 20px;
+  margin-top: 20px;
+}
+.buyer-review-info {
+  display: flex;
+  flex-direction: column;
+}
+.buyer-review-info .b-username {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.buyer-review-info .b-review {
+  margin-bottom: 5px;
+}
+.buyer-review-info .b-comment {
+  font-size: 15px;
+}
+.added-to-cart {
+  background-color: green;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

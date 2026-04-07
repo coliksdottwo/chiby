@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <link rel="stylesheet" href="/chiby/static/styles/general.css">
+    <link rel="stylesheet" href="/chiby/static/styles/navigation.css">
+    <link rel="stylesheet" href="/chiby/static/styles/buyer/overview.css">
+
+    <title>Product Overview | Child and Baby</title>
+
+  </head>
+  <body>
+    
+    <div class="navigation-bar">
+      <div class="top-nav">
+        <div class="logo-container">
+          <img src="/chiby/static/images/C (2).png" class="logo">
+        </div>
+        <div class="search-bar">
+          <form action="search" class="search-bar" method="post">
+            <input type="text" class="search-input" placeholder="Search here" name="keyword">
+            <button class="search-btn" type="submit">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#EAC452"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+            </button>
+          </form>
+        </div>
+        <div class="nav-btns">
+          <a href="{{url_for('buyer_bp.cart')}}" class="nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+            {% if cart_quantity['cart_quantity'] == None %}
+            <div class="count" data-value="{{cart_quantity['cart_quantity']}}" id="cart-quantity-count">0</div>
+            {% else %}
+            <div class="count" data-value="{{cart_quantity['cart_quantity']}}" id="cart-quantity-count">{{cart_quantity['cart_quantity']}}</div>
+            {% endif %}
+          </a>
+          <a href="" class="nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M10 9H17M10 13H17M7 9H7.01M7 13H7.01M21 20L17.6757 18.3378C17.4237 18.2118 17.2977 18.1488 17.1656 18.1044C17.0484 18.065 16.9277 18.0365 16.8052 18.0193C16.6672 18 16.5263 18 16.2446 18H6.2C5.07989 18 4.51984 18 4.09202 17.782C3.71569 17.5903 3.40973 17.2843 3.21799 16.908C3 16.4802 3 15.9201 3 14.8V7.2C3 6.07989 3 5.51984 3.21799 5.09202C3.40973 4.71569 3.71569 4.40973 4.09202 4.21799C4.51984 4 5.0799 4 6.2 4H17.8C18.9201 4 19.4802 4 19.908 4.21799C20.2843 4.40973 20.5903 4.71569 20.782 5.09202C21 5.51984 21 6.0799 21 7.2V20Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+            <div class="count">10</div>
+          </a>
+          <a href="" class="nav-btn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>support</title> <rect width="24" height="24" fill="none"></rect> <path d="M12,2a8,8,0,0,0-8,8v1.9A2.92,2.92,0,0,0,3,14a2.88,2.88,0,0,0,1.94,2.61C6.24,19.72,8.85,22,12,22h3V20H12c-2.26,0-4.31-1.7-5.34-4.39l-.21-.55L5.86,15A1,1,0,0,1,5,14a1,1,0,0,1,.5-.86l.5-.29V11a1,1,0,0,1,1-1H17a1,1,0,0,1,1,1v5H13.91a1.5,1.5,0,1,0-1.52,2H20a2,2,0,0,0,2-2V14a2,2,0,0,0-2-2V10A8,8,0,0,0,12,2Z"></path> </g></svg>
+          </a>
+          <a href="{{url_for('buyer_bp.profile_page')}}">
+            <img src="/{{user_info.profile}}" class="pfp-icon" id="show-pfp-option">
+          </a>
+        </div>
+      </div>
+      
+      <div class="bottom-nav">
+        <a href="{{url_for('buyer_bp.show_products', product='Baby Clothes')}}">Baby Clothes</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Accessories')}}">Accessories</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Toys & Games')}}">Toys & Games</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Educational Materials')}}">Educational Materials</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Strollers & Gears')}}">Strollers & Gears</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Nursery Furniture')}}">Nursery Furniture</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Safety Health')}}">Safety & Health</a>
+      </div>
+    </div>
+    <div class="options-container">
+      <a href="{{url_for('buyer_bp.profile_page')}}">Profile</a>
+      <a href="">Notifications</a>
+      <button class="open-logout">Logout</button>
+    </div>
+    
+    <div class="logout-confirmation">
+      <div class="logout-container">
+        <div class="msg">Are you sure you want to logout?</div>
+        <div class="options">
+          <a href="{{url_for('auth_bp.logout')}}"><button>Yes</button></a>
+          <button class="no-btn">No</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="outer-container">
+      <div class="item-container">
+        <div class="left-container">
+          <img src="/{{product_info[0]['product_img']}}" class="item-img">
+          <div class="reserved-imgs">
+            <img src="/{{product_info[0]['product_img']}}" class="res-img">
+            <img src="/{{product_info[0]['res_img1']}}" class="res-img">
+            <img src="/{{product_info[0]['res_img2']}}" class="res-img">
+          </div>
+        </div>
+        <div class="right-container">
+          <div class="item-name">{{product_info[0]['product_name']}}</div>
+          <div class="item-reviews">
+            <div class="avrg">{{product_info[0]['average_reviews']}}</div>
+            <div class="strars">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+            </div>
+            <div class="count">{{product_info[0]['reviews_count']}} Reviews</div>
+          </div>
+          <div class="item-price">&#8369; {{product_info[0]['product_price']}}</div>
+          <div class="item-opts">
+            <div class="helper">Variety</div>
+            <div class="opts">
+              <input type="hidden" name="order_variant" value="random" class="order_variant">
+              {% if product_info[0]['variant1'] and product_info[0]['variant2'] == '' and product_info[0]['variant3'] == '' %}
+              <button class="optbtn" data-value="{{product_info[0]['variant1']}}">{{product_info[0]['variant1']}}</button>
+
+              {% elif product_info[0]['variant2'] and product_info[0]['variant3'] == '' %}
+              <button class="optbtn" data-value="{{product_info[0]['variant2']}}">{{product_info[0]['variant2']}}</button>
+              <button class="optbtn" data-value="{{product_info[0]['variant1']}}">{{product_info[0]['variant1']}}</button>
+              {% elif product_info[0]['variant3'] %}
+              <button class="optbtn" data-value="{{product_info[0]['variant3']}}">{{product_info[0]['variant3']}}</button>
+              <button class="optbtn" data-value="{{product_info[0]['variant2']}}">{{product_info[0]['variant2']}}</button>
+              <button class="optbtn" data-value="{{product_info[0]['variant1']}}">{{product_info[0]['variant1']}}</button>
+              {% else %}
+              <p>No variant</p>
+              {% endif %}
+
+
+              
+              
+              
+            </div>
+          </div>
+          <div class="item-quantity">
+            <div class="helper">Quantity: </div>
+            <select name="" id="" class="quant">
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+            </select>
+          </div>
+          <div class="add-2crt-btn-container">
+            <button class="add-to-cart-btn" id="addToCart" data-value="{{product_info[0]['product_id']}}">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-container">
+      <div class="seller-info-container">
+        <div class="seller-img-container">
+          <img src="/{{product_info[0]['shop_image']}}" class="seller-pfp">
+        </div>
+        <hr>
+        <div class="shop-info">
+          <div class="shop-name">{{product_info[0]['shopname']}}</div>
+          <div class="seller-username">@{{product_info[0]['username']}}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-container">
+      <div class="item-description">
+        <div class="part-title">Product Description</div>
+        <div class="description">
+          {{product_info[0]['product_description']}}
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-container">
+      <div class="item-reviews-com">
+        <div class="part-title">Product Reviews</div>
+        {% if reviews %}
+        {% for review in reviews %}
+        <div class="buyer-review">
+          <div class="buyer-pfp">
+            <img src="/{{review.profile}}" class="b-pfp">
+          </div>
+          <div class="buyer-review-info">
+            <div class="b-username">@{{review.username}}</div>
+            <div class="b-review">
+              {% if review.rated_stars == 5 %}
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              {% elif review.rated_stars == 4 %}
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              {% elif review.rated_stars == 3 %}
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              {% elif review.rated_stars == 2 %}
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              {% elif review.rated_stars == 1 %}
+              <img src="/chiby/static/images/541415.png" class="star-icon">
+              {% else %}
+              <img src="/chiby/static/images/free-star-icon-984-thumb.png" alt="">
+              {% endif %}
+              
+            </div>
+            <div class="b-comment">
+              {{review.comment}}
+            </div>
+          </div>
+        </div>
+        
+        
+        {% endfor %}
+        {% else %}
+        <p>No reviews so far.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <script src="/chiby/static/scripts/add-to-cart.js"></script>
+    <script src="/chiby/static/scripts/overview.js"></script>
+
+  </body>
+
+</html>

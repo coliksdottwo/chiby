@@ -1,0 +1,78 @@
+.page-title {
+  margin-left: 300px;
+  margin-top: 110px;
+  font-size: 20px;
+  color: rgb(78, 78, 78);
+  font-weight: 600;
+}
+
+.prod-img {
+  width: 50px;
+  border-radius: 10%;
+}
+
+.sales-report-container {
+  margin-left: 300px;
+  margin-right: 30px;
+  background-color: white;
+  margin-top: 30px;
+  height: calc(100vh - 200px);
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+  border-radius: 20px;
+}
+
+.bus {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 100px 200px 1fr repeat(2, 200px);
+  text-align: center;
+  padding: 10px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.budyy {
+  height: calc(100vh - 290px);
+  overflow-y: scroll;
+  display: block;
+  width: 100%;
+}
+
+.print-btn {
+  margin-left: auto;
+  margin-right: 30px;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: block;
+  margin-top: -50px;
+}
+
+.print-btn:hover {
+  background-color: #45a049;
+}
+.filter-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px;
+}
+
+.filter-dropdown {
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filter-dropdown:hover {
+  background-color: #45a049;
+}

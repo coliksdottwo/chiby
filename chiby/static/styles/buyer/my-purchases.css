@@ -1,0 +1,151 @@
+.my-purchases-container {
+  width: 1300px;
+  background-color: #f5f5f5;
+
+  display: none;
+}
+
+
+.purchases-nav {
+  background-color:White;
+  display: flex;
+  justify-content: space-around;
+  height: 50px;
+
+  margin-bottom: 20px;
+}
+.btn {
+  background-color: transparent;
+  width: 100%;
+  border: none;
+  font-size: 15px;
+  font-family: Manrope;
+}
+
+.active {
+  border-bottom: solid 1px #38B6FF;
+  color: #38B6FF;
+}
+
+.product-container {
+  background-color: white;
+  padding: 20px;
+  margin-top: 20px;
+}
+.up {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: solid 1px lightgray;
+  padding-bottom: 20px;
+}
+
+.product-img {
+  width: 100px;
+  border: solid 1px lightgray;
+  margin-right: 10px;
+}
+
+.left  {
+  display: flex;
+}
+.product-name {
+  font-weight: 600;
+}
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: solid 1px lightgray;
+}
+.status {
+  color: #38B6FF;
+}
+.shop-info {
+  font-weight: 700;
+}
+.left-info {
+  font-size: 13px;
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  align-items:end;
+}
+
+.right-info {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+}
+.order {
+  font-size: 15px;
+  margin-right: 10px;
+}
+
+.prod-price {
+  font-size: 25px;
+  color: #38B6FF;
+  font-weight: 700;
+}
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.receive {
+  font-size: 15px;
+  border: solid 1px lightgray;
+  font-family: Manrope;
+  padding: 12px;
+  width: 170px;
+  color: rgb(255, 255, 255);
+  background-color: #38B6FF;
+  margin-right: 10px;
+}
+.contact {
+  font-size: 15px;
+  border: solid 1px lightgray;
+  font-family: Manrope;
+  padding: 12px;
+  width: 160px;
+  color: black;
+  background-color: rgb(238, 238, 238);
+  margin-right: 10px;
+}
+.all-container {
+  display: block;
+}
+.ship-container {
+  display: none;
+}
+.receive-container {
+  display: none;
+}
+.completed-container {
+  display: none;
+}
+.to-pay-container {
+  display: none;
+}
+.cancelled-container {
+  display: none;
+}
+.cancel-order {
+  font-size: 15px;
+  border: solid 1px rgb(221, 52, 52);
+  font-family: Manrope;
+  padding: 12px;
+  width: 160px;
+  color: white;
+  background-color: rgb(221, 52, 52);
+  margin-right: 10px;
+}

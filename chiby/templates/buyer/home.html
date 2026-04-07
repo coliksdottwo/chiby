@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <link rel="stylesheet" href="/chiby/static/styles/general.css">
+    <link rel="stylesheet" href="/chiby/static/styles/navigation.css">
+    <link rel="stylesheet" href="/chiby/static/styles/buyer/offers.css">
+    <link rel="stylesheet" href="/chiby/static/styles/buyer/best-sellers.css">
+
+    <title>Home | Child and Baby</title>
+
+  </head>
+  <body>
+    
+    <div class="navigation-bar">
+      <div class="top-nav">
+        <div class="logo-container">
+          <img src="/chiby/static/images/C (2).png" class="logo">
+        </div>
+        <div class="search-bar">
+          <form action="search" class="search-bar" method="post">
+            <input type="text" class="search-input" placeholder="Search here" name="keyword">
+            <button class="search-btn" type="submit">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#EAC452"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+            </button>
+          </form>
+          
+        </div>
+        <div class="nav-btns">
+          <a href="{{url_for('buyer_bp.cart')}}" class="nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+            {% if cart_quantity['cart_quantity'] == None %}
+            <div class="count" data-value="{{cart_quantity['cart_quantity']}}" id="cart-quantity-count">0</div>
+            {% else %}
+            <div class="count" data-value="{{cart_quantity['cart_quantity']}}" id="cart-quantity-count">{{cart_quantity['cart_quantity']}}</div>
+            {% endif %}
+          </a>
+          <a href="" class="nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M10 9H17M10 13H17M7 9H7.01M7 13H7.01M21 20L17.6757 18.3378C17.4237 18.2118 17.2977 18.1488 17.1656 18.1044C17.0484 18.065 16.9277 18.0365 16.8052 18.0193C16.6672 18 16.5263 18 16.2446 18H6.2C5.07989 18 4.51984 18 4.09202 17.782C3.71569 17.5903 3.40973 17.2843 3.21799 16.908C3 16.4802 3 15.9201 3 14.8V7.2C3 6.07989 3 5.51984 3.21799 5.09202C3.40973 4.71569 3.71569 4.40973 4.09202 4.21799C4.51984 4 5.0799 4 6.2 4H17.8C18.9201 4 19.4802 4 19.908 4.21799C20.2843 4.40973 20.5903 4.71569 20.782 5.09202C21 5.51984 21 6.0799 21 7.2V20Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+            <div class="count">10</div>
+          </a>
+          <a href="" class="nav-btn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>support</title> <rect width="24" height="24" fill="none"></rect> <path d="M12,2a8,8,0,0,0-8,8v1.9A2.92,2.92,0,0,0,3,14a2.88,2.88,0,0,0,1.94,2.61C6.24,19.72,8.85,22,12,22h3V20H12c-2.26,0-4.31-1.7-5.34-4.39l-.21-.55L5.86,15A1,1,0,0,1,5,14a1,1,0,0,1,.5-.86l.5-.29V11a1,1,0,0,1,1-1H17a1,1,0,0,1,1,1v5H13.91a1.5,1.5,0,1,0-1.52,2H20a2,2,0,0,0,2-2V14a2,2,0,0,0-2-2V10A8,8,0,0,0,12,2Z"></path> </g></svg>
+          </a>
+          <a href="{{url_for('buyer_bp.profile_page')}}">
+            <img src="{{curent_user_info.profile}}" class="pfp-icon" id="show-pfp-option">
+          </a>
+        </div>
+      </div>
+      
+      <div class="bottom-nav">
+        <a href="{{url_for('buyer_bp.show_products', product='Baby Clothes')}}">Baby Clothes</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Accessories')}}">Accessories</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Toys & Games')}}">Toys & Games</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Educational Materials')}}">Educational Materials</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Strollers & Gears')}}">Strollers & Gears</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Nursery Furniture')}}">Nursery Furniture</a>
+        <hr>
+        <a href="{{url_for('buyer_bp.show_products', product='Safety Health')}}">Safety & Health</a>
+      </div>
+    </div>
+    <div class="options-container">
+      <a href="{{url_for('buyer_bp.profile_page')}}">Profile</a>
+      <a href="">Notifications</a>
+      <button class="open-logout">Logout</button>
+    </div>
+    
+    <div class="logout-confirmation">
+      <div class="logout-container">
+        <div class="msg">Are you sure you want to logout?</div>
+        <div class="options">
+          <a href="{{url_for('auth_bp.logout')}}"><button>Yes</button></a>
+          <button class="no-btn">No</button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="offers-slide">
+      <a href="{{url_for('buyer_bp.show_products', product='Baby Clothes')}}">
+        <div class="offer-container uno">
+          
+        </div>
+      </a>
+      <a href="{{url_for('buyer_bp.show_products', product='Accessories')}}">
+        <div class="offer-container dos">
+        </div>
+      </a>
+      <a href="{{url_for('buyer_bp.show_products', product='Toys & Games')}}">
+        <div class="offer-container tres">
+        </div>
+      </a>
+      <a href="{{url_for('buyer_bp.show_products', product='Educational Materials')}}">
+        <div class="offer-container quatro">
+        </div>
+      </a>
+      <a href="{{url_for('buyer_bp.show_products', product='Strollers & Gears')}}">
+        <div class="offer-container singko">
+        </div>
+      </a>
+      <a href="{{url_for('buyer_bp.show_products', product='Nursery Furniture')}}">
+        <div class="offer-container sais">
+        </div>
+      </a>
+      <a href="{{url_for('buyer_bp.show_products', product='Safety Health')}}">
+        <div class="offer-container syete">
+        </div>
+      </a>
+
+      
+      
+      <button class="prev-btn">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M14.9991 19L9.83911 14C9.56672 13.7429 9.34974 13.433 9.20142 13.0891C9.0531 12.7452 8.97656 12.3745 8.97656 12C8.97656 11.6255 9.0531 11.2548 9.20142 10.9109C9.34974 10.567 9.56672 10.2571 9.83911 10L14.9991 5" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+      </button>
+      <button class="nxt-btn">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M9 5L14.15 10C14.4237 10.2563 14.6419 10.5659 14.791 10.9099C14.9402 11.2539 15.0171 11.625 15.0171 12C15.0171 12.375 14.9402 12.7458 14.791 13.0898C14.6419 13.4339 14.4237 13.7437 14.15 14L9 19" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+      </button>
+    </div>
+
+    <div class="outer-container">
+      <div class="best-seller-babyClothes">
+        <div class="top-btn-container">
+          <div class="title">Best Seller Baby Clothes</div>
+          <a href="{{url_for('buyer_bp.show_products', product='Baby Clothes')}}">
+            <button>View more</button>
+          </a>
+        </div>
+        <div class="items-container">
+          {% for item in baby_clothes %}
+          <div class="item">
+            <div class="stocks-counter">
+              Stocks: {{item.product_stock}}
+            </div>
+            <div class="item-img-cont">
+              <a href="{{url_for('buyer_bp.product_overview', id=item.product_id)}}">
+                <img src="{{item.product_img}}" class="item-img">
+              </a>
+            </div>
+            <div class="item-info">
+              <div class="item-name">{{item.product_name}}</div>
+              <div class="item-price">&#8369; {{item.product_price}} </div>
+              <button class="add-to-cart-btn" data-value="{{item.product_id}}">Add to cart</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="outer-container">
+      <div class="best-seller-babyClothes">
+        <div class="top-btn-container">
+          <div class="title">Best Seller Accessories</div>
+          <a href="{{url_for('buyer_bp.show_products', product='Accessories')}}">
+            <button>View more</button>
+          </a>
+        </div>
+        <div class="items-container">
+          {% for item in accessories %}
+          <div class="item">
+            <div class="stocks-counter">
+              Stocks: {{item.product_stock}}
+            </div>
+            <div class="item-img-cont">
+              <a href="{{url_for('buyer_bp.product_overview', id=item.product_id)}}">
+                <img src="{{item.product_img}}" class="item-img">
+              </a>
+            </div>
+            <div class="item-info">
+              <div class="item-name">{{item.product_name}}</div>
+              <div class="item-price">&#8369; {{item.product_price}} </div>
+              <button class="add-to-cart-btn" data-value="{{item.product_id}}">Add to cart</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="outer-container">
+      <div class="best-seller-babyClothes">
+        <div class="top-btn-container">
+          <div class="title">Best Seller Toys and Games</div>
+          <a href="{{url_for('buyer_bp.show_products', product='Toys & Games')}}">
+            <button>View more</button>
+          </a>
+        </div>
+        <div class="items-container">
+          {% for item in toysandgames %}
+          <div class="item">
+            <div class="stocks-counter">
+              Stocks: {{item.product_stock}}
+            </div>
+            <div class="item-img-cont">
+              <a href="{{url_for('buyer_bp.product_overview', id=item.product_id)}}">
+                <img src="{{item.product_img}}" class="item-img">
+              </a>
+            </div>
+            <div class="item-info">
+              <div class="item-name">{{item.product_name}}</div>
+              <div class="item-price">&#8369; {{item.product_price}} </div>
+              <button class="add-to-cart-btn" data-value="{{item.product_id}}">Add to cart</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="outer-container">
+      <div class="best-seller-babyClothes">
+        <div class="top-btn-container">
+          <div class="title">Best Seller Educational Materials</div>
+          <a href="{{url_for('buyer_bp.show_products', product='Educational Materials')}}">
+            <button>View more</button>
+          </a>
+        </div>
+        <div class="items-container">
+          {% for item in educational_materials %}
+          <div class="item">
+            <div class="stocks-counter">
+              Stocks: {{item.product_stock}}
+            </div>
+            <div class="item-img-cont">
+              <a href="{{url_for('buyer_bp.product_overview', id=item.product_id)}}">
+                <img src="{{item.product_img}}" class="item-img">
+              </a>
+            </div>
+            <div class="item-info">
+              <div class="item-name">{{item.product_name}}</div>
+              <div class="item-price">&#8369; {{item.product_price}} </div>
+              <button class="add-to-cart-btn" data-value="{{item.product_id}}">Add to cart</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="outer-container">
+      <div class="best-seller-babyClothes">
+        <div class="top-btn-container">
+          <div class="title">Best Seller Strollers and Gears</div>
+          <a href="{{url_for('buyer_bp.show_products', product='Strollers & Gears')}}">
+            <button>View more</button>
+          </a>
+        </div>
+        <div class="items-container">
+          {% for item in strollersandgears %}
+          <div class="item">
+            <div class="stocks-counter">
+              Stocks: {{item.product_stock}}
+            </div>
+            <div class="item-img-cont">
+              <a href="{{url_for('buyer_bp.product_overview', id=item.product_id)}}">
+                <img src="{{item.product_img}}" class="item-img">
+              </a>
+            </div>
+            <div class="item-info">
+              <div class="item-name">{{item.product_name}}</div>
+              <div class="item-price">&#8369; {{item.product_price}} </div>
+              <button class="add-to-cart-btn" data-value="{{item.product_id}}" >Add to cart</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="outer-container">
+      <div class="best-seller-babyClothes">
+        <div class="top-btn-container">
+          <div class="title">Best Seller Nursery Furniture</div>
+          <a href="{{url_for('buyer_bp.show_products', product='Nursery Furniture')}}">
+            <button>View more</button>
+          </a>
+        </div>
+        <div class="items-container">
+          {% for item in nursery_furniture %}
+          <div class="item">
+            <div class="stocks-counter">
+              Stocks: {{item.product_stock}}
+            </div>
+            <div class="item-img-cont">
+              <a href="{{url_for('buyer_bp.product_overview', id=item.product_id)}}">
+                <img src="{{item.product_img}}" class="item-img">
+              </a>
+            </div>
+            <div class="item-info">
+              <div class="item-name">{{item.product_name}}</div>
+              <div class="item-price">&#8369; {{item.product_price}} </div>
+              <button class="add-to-cart-btn" data-value="{{item.product_id}}" >Add to cart</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="outer-container">
+      <div class="best-seller-babyClothes">
+        <div class="top-btn-container">
+          <div class="title">Best Seller Safety and Health</div>
+          <a href="{{url_for('buyer_bp.show_products', product='Safety Health')}}">
+            <button>View more</button>
+          </a>
+        </div>
+        <div class="items-container">
+          {% for item in safety_health %}
+          <div class="item">
+            <div class="stocks-counter">
+              Stocks: {{item.product_stock}}
+            </div>
+            <div class="item-img-cont">
+              <a href="{{url_for('buyer_bp.product_overview', id=item.product_id)}}">
+                <img src="{{item.product_img}}" class="item-img">
+              </a>
+            </div>
+            <div class="item-info">
+              <div class="item-name">{{item.product_name}}</div>
+              <div class="item-price">&#8369; {{item.product_price}} </div>
+              <button class="add-to-cart-btn" data-value="{{item.product_id}}" >Add to cart</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    
+
+
+
+
+    <script src="/chiby/static/scripts/home.js"></script>
+    </script>
+  </body>
+</html>

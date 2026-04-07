@@ -1,0 +1,47 @@
+.page-title {
+  margin-top: 110px;
+  margin-left: 300px;
+  font-size: 15px;
+  font-weight: 700;
+  color: rgb(78, 78, 78);
+}
+.user-profile-container {
+  margin-left: 300px;
+  background-color: white;
+  border-radius: 20px;
+  margin-top: 30px;
+  margin-right: 30px;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  padding: 20px;
+  gap: 30px;
+
+}
+.seller-img {
+  width: 340px;
+  border-radius: 10%;
+  height: 340px;
+  object-fit: cover;
+  object-position: center;
+
+}
+.right-side {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  color:gray;
+  font-weight: 300;
+  
+}
+.que {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+}
+.info span,
+.que span {
+  margin-bottom: 30px;
+}

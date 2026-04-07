@@ -1,0 +1,123 @@
+.offers-slide {
+  margin-top: 160px;
+  background-color: white;
+  height: 540px;
+
+  position: relative;
+}
+.uno {
+  background-color: pink;
+  height: 100%;
+  width: 100%;
+  background-image: url(/chiby/static/images/clothes.jpg);
+  animation: fadeIn 0.3s ease;
+}
+.dos {
+  background-color: pink;
+  height: 100%;
+  width: 100%;
+  background-image: url(/chiby/static/images/accessories.jpg);
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.tres {
+  background-color: pink;
+  height: 100%;
+  width: 100%;
+  background-image: url(/chiby/static/images/toysandgames.jpg);
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.quatro {
+  background-color: pink;
+  height: 100%;
+  width: 100%;
+  background-image: url(/chiby/static/images/educational.jpg);
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.singko {
+  background-color: pink;
+  height: 100%;
+  width: 100%;
+  background-image: url(/chiby/static/images/strollersandgears.jpg);
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.sais {
+  background-color: pink;
+  height: 100%;
+  width: 100%;
+  background-image: url(/chiby/static/images/babyfurniture.jpg);
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.syete {
+  background-color: pink;
+  height: 100%;
+  width: 100%;
+  background-image: url(/chiby/static/images/safetyandhealth.jpg);
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.prev-btn svg {
+  width: 30px;
+  height: 30px;
+}
+.prev-btn path {
+  stroke: white;
+}
+.nxt-btn svg {
+  width: 30px;
+  height: 30px;
+}
+.nxt-btn path {
+  stroke: white;
+}
+.prev-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.247);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.prev-btn:hover {
+  background-color: rgba(0, 0, 0, 0.705);
+}
+.nxt-btn:hover {
+  background-color: rgba(0, 0, 0, 0.705);
+}
+.nxt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.247);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  } to {
+    opacity: 1;
+  }
+}
+

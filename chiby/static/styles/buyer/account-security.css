@@ -1,0 +1,68 @@
+.account-security-container {
+  background-color: white;
+  width: 1300px;
+  padding: 20px;
+  
+  display: none;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  
+}
+.input-container label {
+  margin-right: 20px;
+  width: 200px;
+  text-align: end;
+  margin-bottom: 20px;
+  color: rgb(153, 153, 153);
+}
+form {
+  padding: 20px;
+}
+.input-container input{
+  padding: 13px 20px;
+  font-size: 16px;
+  font-family: Manrope;
+  margin-bottom: 20px;
+  width: 300px;
+  border: none;
+  border-bottom: solid 1px lightgray;
+  outline: none;
+}
+.input-container input:focus {
+  border-bottom: solid 2px #38B6FF;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: end;
+  
+}
+.btn-container button {
+  background-color: transparent;
+  border: none;
+  font-family: Manrope;
+  font-size: 15px;
+  background-color: #38B6FF;
+  color: white;
+  padding: 11px 20px;
+  width: 100px;
+}
+
+.changepass-cont button {
+  background-color: #38B6FF;
+  border: none;
+  font-family: Manrope;
+  font-size: 16px;
+  color: white;
+  padding: 11px 20px;
+
+}
+.changepass-cont {
+  display: flex;
+  justify-content: end;
+  align-items: end;
+  padding-right: 20px;
+}
